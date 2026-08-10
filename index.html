@@ -1,8 +1,5 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Canary Research</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Canary Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel=stylesheet>
 <style>
 :root{--c:#F1CF73;--ink:#504458;--bg:#FBF8F1;--m:#6B6074;--b:#E6DFD0;--s:#fff;--w:#B56A1A}
 *{box-sizing:border-box}body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--bg);color:#2C2633;line-height:1.5}
@@ -12,53 +9,45 @@ header{border-bottom:1px solid var(--b);background:#fbf8f1f2;position:sticky;top
 .nav{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.7rem 0;flex-wrap:wrap}
 .brand{display:flex;gap:.5rem;align-items:center}.logo{width:2.2rem;height:2.2rem;border-radius:.65rem;background:var(--c);display:grid;place-items:center;border:1px solid var(--b)}
 nav a{padding:.28rem .5rem;border-radius:999px;font:600 .74rem "Plus Jakarta Sans",system-ui,sans-serif}
-nav a:hover{background:var(--c)}.hero{padding:2.2rem 0;background:linear-gradient(180deg,#F6F1E4,var(--bg));border-bottom:1px solid var(--b)}
-.pill{display:inline-block;border:1px solid var(--b);background:var(--s);border-radius:999px;padding:.22rem .6rem;font:700 .66rem "Plus Jakarta Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}
-h1{font-size:clamp(1.5rem,4vw,2.2rem);max-width:15ch;line-height:1.15;margin:.7rem 0}
-.lead{color:var(--m);max-width:34rem}.btn{display:inline-flex;align-items:center;height:2.45rem;padding:0 .95rem;border-radius:999px;font:700 .8rem "Plus Jakarta Sans",system-ui,sans-serif;margin:.25rem .3rem 0 0;border:1px solid transparent}
+nav a:hover{background:var(--c)}.hero{padding:2rem 0;background:linear-gradient(180deg,#F6F1E4,var(--bg));border-bottom:1px solid var(--b)}
+.pill{display:inline-block;border:1px solid var(--b);background:var(--s);border-radius:999px;padding:.2rem .55rem;font:700 .66rem "Plus Jakarta Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);max-width:16ch;line-height:1.15;margin:.65rem 0}
+.lead{color:var(--m);max-width:34rem}.btn{display:inline-flex;align-items:center;height:2.4rem;padding:0 .9rem;border-radius:999px;font:700 .8rem "Plus Jakarta Sans",system-ui,sans-serif;margin:.25rem .3rem 0 0;border:1px solid transparent}
 .bi{background:var(--ink);color:var(--c)}.bg{background:var(--s);border-color:var(--b)}
-.grid{display:grid;gap:.7rem;margin-top:.9rem}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
-.card{background:var(--s);border:1px solid var(--b);border-radius:.9rem;padding:.9rem}
+.grid{display:grid;gap:.7rem;margin-top:.85rem}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--s);border:1px solid var(--b);border-radius:.9rem;padding:.85rem}
 .meta{font:700 .66rem "Plus Jakarta Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--m)}
-.score{font:800 1.35rem "Plus Jakarta Sans",system-ui,sans-serif}.badge{display:inline-block;border-radius:999px;padding:.08rem .42rem;font:700 .64rem "Plus Jakarta Sans",system-ui,sans-serif;background:#F7E4AD;margin:.08rem .1rem 0 0}
-.det{border-left:3px solid var(--w);background:#F8EFE3;border-radius:.4rem;padding:.6rem;margin:.45rem 0}
-section{padding:1.85rem 0}footer{border-top:1px solid var(--b);background:#F6F1E4;padding:1.35rem 0;margin-top:1rem;font-size:.84rem;color:var(--m)}
-.bar{height:.32rem;background:var(--b);border-radius:999px;overflow:hidden;margin-top:.25rem}.bar i{display:block;height:100%}
-label{display:block;font:700 .78rem "Plus Jakarta Sans",system-ui,sans-serif;margin:.45rem 0 .18rem}
-input,select,textarea{width:100%;padding:.55rem;border:1px solid var(--b);border-radius:.6rem;background:var(--bg);font:inherit}
-.form{background:var(--s);border:1px solid var(--b);border-radius:.95rem;padding:.9rem;max-width:30rem}
+.score{font:800 1.3rem "Plus Jakarta Sans",system-ui,sans-serif}.badge{display:inline-block;border-radius:999px;padding:.08rem .4rem;font:700 .64rem "Plus Jakarta Sans",system-ui,sans-serif;background:#F7E4AD;margin:.08rem .1rem 0 0}
+.det{border-left:3px solid var(--w);background:#F8EFE3;border-radius:.4rem;padding:.55rem;margin:.4rem 0}
+section{padding:1.7rem 0}footer{border-top:1px solid var(--b);background:#F6F1E4;padding:1.2rem 0;margin-top:1rem;font-size:.84rem;color:var(--m)}
+.bar{height:.3rem;background:var(--b);border-radius:999px;overflow:hidden;margin-top:.22rem}.bar i{display:block;height:100%}
+label{display:block;font:700 .78rem "Plus Jakarta Sans",system-ui,sans-serif;margin:.4rem 0 .15rem}
+input,select,textarea{width:100%;padding:.5rem;border:1px solid var(--b);border-radius:.55rem;background:var(--bg);font:inherit}
+.form{background:var(--s);border:1px solid var(--b);border-radius:.9rem;padding:.85rem;max-width:30rem}
 .hidden{display:none}
 </style></head><body>
-<header><div class="wrap nav">
-<a class="brand" href="#home"><div class="logo">🐦</div><div><strong>Canary Research</strong><div style="font-size:.66rem;color:var(--m)">Citizen science knowledge marketplace</div></div></a>
-<nav><a href="#home">Home</a><a href="#research">Research</a><a href="#topics">Topics</a><a href="#market">Marketplace</a><a href="#log">My log</a><a href="#about">About</a></nav>
-</div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><div class="logo">🐦</div><div><strong>Canary Research</strong><div style="font-size:.66rem;color:var(--m)">Citizen science knowledge marketplace</div></div></a>
+<nav><a href="#home">Home</a><a href="#research">Research</a><a href="#topics">Topics</a><a href="#market">Marketplace</a><a href="#log">My log</a><a href="#about">About</a></nav></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap">
-<div class="pill">Knowledge marketplace · Citizen science</div>
+<section class="hero" id="home"><div class="wrap"><div class="pill">Knowledge marketplace · Citizen science</div>
 <h1>Research you can score — and critique with reasons.</h1>
 <p class="lead">Tomato-meter scores with <strong>required rationales</strong> for model, controls, sample, and other detractors. Non-clinical.</p>
-<a class="btn bi" href="#research">Browse research</a>
-<a class="btn bg" href="#market">Open marketplace</a>
-</div></section>
+<a class="btn bi" href="#research">Browse research</a><a class="btn bg" href="#market">Open marketplace</a></div></section>
 <section id="research"><div class="wrap"><h2>Research library</h2><p style="color:var(--m)">0–100 scores. Detractors always include a written rationale.</p><div class="grid" id="studies"></div></div></section>
 <section id="detail" class="hidden"><div class="wrap" id="detail-body"></div></section>
 <section id="topics" style="background:#F6F1E4;border-top:1px solid var(--b);border-bottom:1px solid var(--b)"><div class="wrap"><h2>Topic communities</h2><p style="color:var(--m)">PatientsLikeMe-style hubs, research-framed</p><div class="grid g3" id="topics-list"></div></div></section>
 <section id="market"><div class="wrap"><h2>Knowledge marketplace</h2><p style="color:var(--m)">Open calls for data, reviews, replications, and notes.</p><div class="grid" id="market-list"></div></div></section>
 <section id="log"><div class="wrap"><h2>My observation log</h2><p style="color:var(--m)">Stored in this browser. Not medical monitoring.</p>
-<form class="form" id="log-form">
-<label>Topic</label><select id="t"><option>PFAS & forever chemicals</option><option>Post-viral trajectories</option><option>Water & air quality</option><option>Citizen science methods</option></select>
+<form class="form" id="log-form"><label>Topic</label><select id="t"><option>PFAS & forever chemicals</option><option>Post-viral trajectories</option><option>Water & air quality</option><option>Citizen science methods</option></select>
 <label>What did you observe?</label><textarea id="o" rows="3" placeholder="Describe without diagnosing…"></textarea>
 <label>Context / confounds</label><input id="x" placeholder="Sleep, weather, filtration…"/>
 <label>Intensity: <span id="il">5</span>/10</label><input id="i" type="range" min="0" max="10" value="5"/>
-<button class="btn bi" type="submit" style="margin-top:.55rem">Save note</button>
-</form><div id="ll" style="margin-top:.8rem"></div></div></section>
+<button class="btn bi" type="submit" style="margin-top:.55rem">Save note</button></form>
+<div id="ll" style="margin-top:.8rem"></div></div></section>
 <section id="about"><div class="wrap" style="max-width:34rem"><h2>About Canary Research</h2>
 <p style="color:var(--m)">Canary Projects citizen-science knowledge marketplace. Brand: #F1CF73 · #504458.</p>
 <div class="card" style="margin-top:.8rem"><strong>Scoring rule</strong><p style="color:var(--m);margin:.35rem 0 0">If a dimension detracts (or ≤6/10), a written rationale is required.</p></div>
-<p style="color:var(--m);margin-top:.8rem">Domain canaryprojects.org is renewing — this is the public Vercel practice site.</p>
-</div></section>
+<p style="color:var(--m);margin-top:.8rem">Domain canaryprojects.org is renewing — this is the public Vercel practice site.</p></div></section>
 </main>
 <footer><div class="wrap">© 2026 Canary Projects · Practice site on Vercel · Observational only</div></footer>
-<script src="/app.js"></script>
-</body></html>
+<script src="/app.js"></script></body></html>
