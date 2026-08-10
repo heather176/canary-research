@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* Brand: Canary Projects */
+  --color-canary: #f1cf73;
+  --color-canary-soft: #f7e4ad;
+  --color-canary-deep: #e0b84a;
+  --color-ink: #504458;
+  --color-ink-soft: #6b6074;
+  --color-ink-faint: #8a8193;
+
+  --color-bg: #fbf8f1;
+  --color-bg-warm: #f6f1e4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3eee3;
+  --color-fg: #2c2633;
+  --color-muted: #6b6074;
+  --color-border: #e6dfd0;
+  --color-border-strong: #d4c9b2;
+
+  --color-fresh: #2f7d4a;
+  --color-fresh-soft: #e8f3ec;
+  --color-caution: #b56a1a;
+  --color-caution-soft: #f8efe3;
+  --color-dim: #7a7285;
+  --color-dim-soft: #f0ece8;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    line-height: 1.2;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
