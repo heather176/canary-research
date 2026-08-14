@@ -9,7 +9,7 @@ export const Route = createFileRoute("/topics/")({
 function TopicsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">Topic communities</h1>
+      <h1 className="font-display text-3xl font-medium text-ink sm:text-4xl">Topic communities</h1>
       <p className="mt-3 max-w-2xl text-muted">
         PatientsLikeMe-style condition hubs — adapted for <strong className="text-ink">citizen science</strong>:
         shared notes, questions, and research maps. Observational language only; not a clinic.
@@ -24,7 +24,7 @@ function TopicsPage() {
           >
             <div
               className={cn(
-                "mb-3 inline-flex rounded-full px-2.5 py-1 font-display text-[0.65rem] font-bold uppercase tracking-wide",
+                "mb-3 inline-flex rounded-full px-2.5 py-1 font-display text-[0.65rem] font-medium uppercase tracking-wide",
                 t.color === "canary" && "bg-canary-soft text-ink",
                 t.color === "fresh" && "bg-fresh-soft text-fresh",
                 t.color === "ink" && "bg-surface-muted text-ink",
@@ -32,7 +32,7 @@ function TopicsPage() {
             >
               Community
             </div>
-            <h2 className="font-display text-lg font-semibold text-ink group-hover:underline">
+            <h2 className="font-display text-lg font-medium text-ink group-hover:underline">
               {t.name}
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{t.blurb}</p>

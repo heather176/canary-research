@@ -14,7 +14,7 @@ export function BadgePill({ label, className }: { label: Badge; className?: stri
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-1 font-display text-[0.7rem] font-semibold tracking-wide",
+        "inline-flex items-center rounded-full px-2.5 py-1 font-display text-[0.68rem] font-medium tracking-wide",
         styles[label],
         className,
       )}

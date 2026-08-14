@@ -18,11 +18,11 @@ function TopicDetailPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <Link to="/topics" className="font-display text-sm font-semibold text-muted hover:text-ink">
+      <Link to="/topics" className="font-display text-sm font-medium text-muted hover:text-ink">
         ← All topics
       </Link>
       <div className="mt-4 max-w-3xl">
-        <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">{topic.name}</h1>
+        <h1 className="font-display text-3xl font-medium text-ink sm:text-4xl">{topic.name}</h1>
         <p className="mt-3 text-lg text-muted">{topic.blurb}</p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted">
           <span className="rounded-full bg-canary-soft px-3 py-1 font-medium text-ink">
@@ -35,14 +35,14 @@ function TopicDetailPage() {
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <section>
-          <h2 className="font-display text-xl font-bold text-ink">Community Q&A</h2>
+          <h2 className="font-display text-xl font-medium text-ink">Community Q&A</h2>
           <div className="mt-4 space-y-3">
             {topicThreads.map((th) => (
               <article
                 key={th.id}
                 className="rounded-[var(--radius-lg)] border border-border bg-surface p-5"
               >
-                <h3 className="font-display font-semibold text-ink">{th.title}</h3>
+                <h3 className="font-display font-medium text-ink">{th.title}</h3>
                 <p className="mt-2 text-sm text-muted">{th.excerpt}</p>
                 <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted">
                   <span className="font-medium text-ink-soft">{th.author}</span>
@@ -61,7 +61,7 @@ function TopicDetailPage() {
             )}
           </div>
 
-          <h2 className="mt-10 font-display text-xl font-bold text-ink">Lived experience notes</h2>
+          <h2 className="mt-10 font-display text-xl font-medium text-ink">Lived experience notes</h2>
           <p className="mt-1 text-sm text-muted">
             Self-reported observations with context — not diagnoses or treatment advice.
           </p>
@@ -72,7 +72,7 @@ function TopicDetailPage() {
                 className="rounded-[var(--radius-lg)] border border-border bg-surface p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="font-display font-semibold text-ink">{n.author}</span>
+                  <span className="font-display font-medium text-ink">{n.author}</span>
                   <span className="text-muted">{n.date}</span>
                 </div>
                 <p className="mt-2 text-muted">{n.observation}</p>
@@ -103,7 +103,7 @@ function TopicDetailPage() {
         </section>
 
         <aside>
-          <h2 className="font-display text-xl font-bold text-ink">Related research</h2>
+          <h2 className="font-display text-xl font-medium text-ink">Related research</h2>
           <div className="mt-4 grid gap-3">
             {related.map((s) => (
               <StudyCard key={s.id} study={s} />
@@ -114,7 +114,7 @@ function TopicDetailPage() {
           </div>
           <Link
             to="/log"
-            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-ink font-display text-sm font-semibold text-canary"
+            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-ink font-display text-sm font-medium text-canary"
           >
             Log an observation
           </Link>

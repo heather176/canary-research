@@ -16,6 +16,7 @@ import { Route as DonateRouteImport } from './routes/donate'
 import { Route as LogRouteImport } from './routes/log'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as PointsRouteImport } from './routes/points'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ResearchIndexRouteImport } from './routes/research/index'
 import { Route as ResearchIdRouteImport } from './routes/research/$id'
@@ -57,6 +58,11 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PointsRoute = PointsRouteImport.update({
+  id: '/points',
+  path: '/points',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/log': typeof LogRoute
   '/marketplace': typeof MarketplaceRoute
   '/news': typeof NewsRoute
+  '/points': typeof PointsRoute
   '/reviews': typeof ReviewsRoute
   '/research/$id': typeof ResearchIdRoute
   '/topics/$id': typeof TopicsIdRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/log': typeof LogRoute
   '/marketplace': typeof MarketplaceRoute
   '/news': typeof NewsRoute
+  '/points': typeof PointsRoute
   '/reviews': typeof ReviewsRoute
   '/research/$id': typeof ResearchIdRoute
   '/topics/$id': typeof TopicsIdRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/log': typeof LogRoute
   '/marketplace': typeof MarketplaceRoute
   '/news': typeof NewsRoute
+  '/points': typeof PointsRoute
   '/reviews': typeof ReviewsRoute
   '/research/$id': typeof ResearchIdRoute
   '/topics/$id': typeof TopicsIdRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/log'
     | '/marketplace'
     | '/news'
+    | '/points'
     | '/reviews'
     | '/research/$id'
     | '/topics/$id'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/log'
     | '/marketplace'
     | '/news'
+    | '/points'
     | '/reviews'
     | '/research/$id'
     | '/topics/$id'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/log'
     | '/marketplace'
     | '/news'
+    | '/points'
     | '/reviews'
     | '/research/$id'
     | '/topics/$id'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   LogRoute: typeof LogRoute
   MarketplaceRoute: typeof MarketplaceRoute
   NewsRoute: typeof NewsRoute
+  PointsRoute: typeof PointsRoute
   ReviewsRoute: typeof ReviewsRoute
   ResearchIdRoute: typeof ResearchIdRoute
   TopicsIdRoute: typeof TopicsIdRoute
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/points': {
+      id: '/points'
+      path: '/points'
+      fullPath: '/points'
+      preLoaderRoute: typeof PointsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reviews': {
       id: '/reviews'
       path: '/reviews'
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   LogRoute: LogRoute,
   MarketplaceRoute: MarketplaceRoute,
   NewsRoute: NewsRoute,
+  PointsRoute: PointsRoute,
   ReviewsRoute: ReviewsRoute,
   ResearchIdRoute: ResearchIdRoute,
   TopicsIdRoute: TopicsIdRoute,

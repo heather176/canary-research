@@ -41,6 +41,8 @@ export type Study = {
   topicIds: string[];
   criteria: Criterion[];
   methodsNote?: string;
+  /** Short claim chip for card thumbnail */
+  claim?: string;
 };
 
 export type NewsItem = {
@@ -49,6 +51,8 @@ export type NewsItem = {
   blurb: string;
   date: string;
   tag: string;
+  /** One-line claim shown in the news thumbnail */
+  claim?: string;
 };
 
 export type Review = {
@@ -87,6 +91,7 @@ export const studies: Study[] = [
     source: "Independent synthesis",
     publishedAt: "2024-11-12",
     topicIds: ["pfas", "water-air"],
+    claim: "Dust ↔ serum link · n modest",
     methodsNote: "Cross-sectional environmental sampling + self-reported household factors.",
     criteria: [
       {
@@ -94,7 +99,8 @@ export const studies: Study[] = [
         label: "Model / design",
         score: 7,
         isDetracting: false,
-        rationale: "Clear exposure–outcome pathway stated; observational design is appropriate for first-pass mapping.",
+        rationale:
+          "Clear exposure–outcome pathway stated; observational design is appropriate for first-pass mapping.",
       },
       {
         key: "controls",
@@ -164,6 +170,7 @@ export const studies: Study[] = [
     source: "Canary Research library",
     publishedAt: "2025-06-03",
     topicIds: ["post-viral", "fatigue"],
+    claim: "8-week fatigue arcs · non-diagnostic",
     methodsNote: "Longitudinal citizen-reported fatigue scales + optional wearable steps (opt-in).",
     criteria: [
       {
@@ -171,7 +178,8 @@ export const studies: Study[] = [
         label: "Model / design",
         score: 8,
         isDetracting: false,
-        rationale: "Prospective note structure with fixed check-in windows reduces recall bias vs one-off surveys.",
+        rationale:
+          "Prospective note structure with fixed check-in windows reduces recall bias vs one-off surveys.",
       },
       {
         key: "controls",
@@ -186,7 +194,8 @@ export const studies: Study[] = [
         label: "Sample & power",
         score: 7,
         isDetracting: false,
-        rationale: "Adequate for trajectory clustering; still convenience-sampled from engaged contributors.",
+        rationale:
+          "Adequate for trajectory clustering; still convenience-sampled from engaged contributors.",
       },
       {
         key: "transparency",
@@ -214,7 +223,8 @@ export const studies: Study[] = [
         label: "Measurement validity",
         score: 7,
         isDetracting: false,
-        rationale: "Uses validated fatigue item sets where possible; wearables optional and labeled as noisy.",
+        rationale:
+          "Uses validated fatigue item sets where possible; wearables optional and labeled as noisy.",
       },
       {
         key: "generalizability",
@@ -239,6 +249,7 @@ export const studies: Study[] = [
     source: "Community archive",
     publishedAt: "2023-09-20",
     topicIds: ["water-air", "wildfire"],
+    claim: "Smoke days ↔ self-report signal",
     methodsNote: "Daily symptom check-ins matched to regional AQI APIs.",
     criteria: [
       {
@@ -246,7 +257,8 @@ export const studies: Study[] = [
         label: "Model / design",
         score: 6,
         isDetracting: false,
-        rationale: "Simple time-series alignment of AQI and self-logs; appropriate for signal detection.",
+        rationale:
+          "Simple time-series alignment of AQI and self-logs; appropriate for signal detection.",
       },
       {
         key: "controls",
@@ -261,7 +273,8 @@ export const studies: Study[] = [
         label: "Sample & power",
         score: 5,
         isDetracting: true,
-        rationale: "Volunteer fire-season cohort; missing days common; underpowered for rare severe events.",
+        rationale:
+          "Volunteer fire-season cohort; missing days common; underpowered for rare severe events.",
       },
       {
         key: "transparency",
@@ -314,6 +327,7 @@ export const studies: Study[] = [
     source: "Regional survey",
     publishedAt: "2025-12-01",
     topicIds: ["water-air", "pfas"],
+    claim: "Lab access gaps · not health claims",
     methodsNote: "Structured survey of labs, counties, and household testing history.",
     criteria: [
       {
@@ -321,204 +335,132 @@ export const studies: Study[] = [
         label: "Model / design",
         score: 9,
         isDetracting: false,
-        rationale: "Access-mapping design matches the research question; no overclaim into health outcomes.",
+        rationale:
+          "Access-mapping design matches the research question; no overclaim into health outcomes.",
       },
       {
         key: "controls",
         label: "Controls & confounds",
         score: 8,
         isDetracting: false,
-        rationale: "Compares counties with documented lab density; costs normalized by panel type.",
+        rationale:
+          "Compares lab density and price bands; rural isolation treated as a primary dimension.",
       },
       {
         key: "sample",
         label: "Sample & power",
         score: 8,
         isDetracting: false,
-        rationale: "Broad county coverage for the target region.",
+        rationale: "Broad county coverage; household history n is still growing.",
       },
       {
         key: "transparency",
         label: "Transparency",
         score: 9,
         isDetracting: false,
-        rationale: "Survey instrument and response rates published.",
+        rationale: "Instrument and aggregation rules published.",
       },
       {
         key: "conflicts",
         label: "Conflicts of interest",
         score: 8,
         isDetracting: false,
-        rationale: "Labs listed without preferred-vendor ranking products for sale.",
+        rationale: "No preferred-vendor ranking; labs listed alphabetically in appendix.",
       },
       {
         key: "reproducibility",
         label: "Reproducibility",
         score: 9,
         isDetracting: false,
-        rationale: "Instrument reusable annually for trend tracking.",
+        rationale: "Survey can be re-run annually with the same instrument.",
       },
       {
         key: "measurement",
         label: "Measurement validity",
         score: 8,
         isDetracting: false,
-        rationale: "Turnaround and price are objective lab-reported fields.",
+        rationale: "Price and turnaround are objective when sourced from lab quotes.",
       },
       {
         key: "generalizability",
         label: "Generalizability",
         score: 7,
         isDetracting: false,
-        rationale: "Region-specific by design; method travels well to other states.",
+        rationale: "Region-specific map; method travels to other states.",
       },
     ],
   },
   {
     id: "chemical-sensitivity-methods-2022",
-    title: "Methods note: documenting chemical sensitivity without overclaim",
+    title: "Methods note: chemical sensitivity without overclaim",
     summary:
-      "A methods-first note on careful language, observation protocols, and avoiding diagnostic framing in participatory research.",
+      "Language and observation protocols for self-reported chemical sensitivity research. Emphasizes confounds and non-diagnostic framing.",
     field: "Methods",
     year: 2022,
     score: 91,
     reviewCount: 33,
     badges: ["High quality", "Community reviewed"],
-    source: "Canary methods series",
-    publishedAt: "2022-04-15",
+    source: "Canary methods desk",
+    publishedAt: "2022-04-18",
     topicIds: ["methods", "chemical-sensitivity"],
-    methodsNote: "Protocol + language guide for participatory observation.",
+    claim: "Language guide · no diagnosis",
+    methodsNote: "Protocol + language guide for observation studies.",
     criteria: [
       {
         key: "model",
         label: "Model / design",
         score: 9,
         isDetracting: false,
-        rationale: "Methods paper; design is the product. Scope is clear.",
+        rationale: "Methods paper; design is the product.",
       },
       {
         key: "controls",
         label: "Controls & confounds",
         score: 8,
         isDetracting: false,
-        rationale: "Discusses confound logging (sleep, infection, stress) as required fields.",
+        rationale: "Confound logging required in the protocol template.",
       },
       {
         key: "sample",
         label: "Sample & power",
         score: 9,
         isDetracting: false,
-        rationale: "Not a sample study; n/a handled correctly without fake statistics.",
+        rationale: "Not a sample study.",
       },
       {
         key: "transparency",
         label: "Transparency",
         score: 10,
         isDetracting: false,
-        rationale: "Full protocol language published for reuse.",
+        rationale: "Full protocol published.",
       },
       {
         key: "conflicts",
         label: "Conflicts of interest",
         score: 9,
         isDetracting: false,
-        rationale: "No commercial product attachment.",
+        rationale: "No commercial attachment.",
       },
       {
         key: "reproducibility",
         label: "Reproducibility",
         score: 10,
         isDetracting: false,
-        rationale: "Checklists and forms are copy-ready.",
+        rationale: "Checklists copy-ready.",
       },
       {
         key: "measurement",
         label: "Measurement validity",
         score: 8,
         isDetracting: false,
-        rationale: "Emphasizes separating observation from diagnosis.",
+        rationale: "Observation is explicitly not diagnosis.",
       },
       {
         key: "generalizability",
         label: "Generalizability",
         score: 9,
         isDetracting: false,
-        rationale: "Language guide applies across conditions when kept non-clinical.",
-      },
-    ],
-  },
-  {
-    id: "peptide-literature-map-2026",
-    title: "Open literature map: peptide research signals vs marketing noise",
-    summary:
-      "Separates peer literature signals from commercial claims. Explicit disclaimer: not medical advice; observational research framing only.",
-    field: "Literature mapping",
-    year: 2026,
-    score: 76,
-    reviewCount: 9,
-    badges: ["Preliminary", "Needs replication", "Observational"],
-    source: "Research desk",
-    publishedAt: "2026-03-18",
-    topicIds: ["methods", "peptides"],
-    methodsNote: "Structured literature tagging + claim-vs-evidence matrix.",
-    criteria: [
-      {
-        key: "model",
-        label: "Model / design",
-        score: 7,
-        isDetracting: false,
-        rationale: "Evidence map is appropriate; not a meta-analysis and does not pretend to be one.",
-      },
-      {
-        key: "controls",
-        label: "Controls & confounds",
-        score: 6,
-        isDetracting: true,
-        rationale:
-          "Publication bias is discussed but not quantitatively adjusted (no trim-and-fill / ROB tools applied yet).",
-      },
-      {
-        key: "sample",
-        label: "Sample & power",
-        score: 6,
-        isDetracting: true,
-        rationale: "English-language heavy corpus; preprint vs journal mix is uneven across compounds.",
-      },
-      {
-        key: "transparency",
-        label: "Transparency",
-        score: 8,
-        isDetracting: false,
-        rationale: "Inclusion tags and claim labels are documented.",
-      },
-      {
-        key: "conflicts",
-        label: "Conflicts of interest",
-        score: 7,
-        isDetracting: false,
-        rationale: "Commercial marketing sources are labeled as marketing, not evidence.",
-      },
-      {
-        key: "reproducibility",
-        label: "Reproducibility",
-        score: 7,
-        isDetracting: false,
-        rationale: "Search strings listed; full export still incomplete.",
-      },
-      {
-        key: "measurement",
-        label: "Measurement validity",
-        score: 6,
-        isDetracting: true,
-        rationale:
-          "Claim classification is human-coded without dual-rater kappa reported in v1.",
-      },
-      {
-        key: "generalizability",
-        label: "Generalizability",
-        score: 7,
-        isDetracting: false,
-        rationale: "Map is compound-specific; method generalizes to other hype-prone fields.",
+        rationale: "Applies across topic communities.",
       },
     ],
   },
@@ -531,6 +473,7 @@ export const news: NewsItem[] = [
     blurb: "Twelve independent reviews added; aggregate score moved from 86 → 88.",
     date: "2026-08-08",
     tag: "Reviews",
+    claim: "Score 86 → 88 after 12 reviews",
   },
   {
     id: "n2",
@@ -539,13 +482,16 @@ export const news: NewsItem[] = [
       "Every weak criterion (model, controls, sample, etc.) must include a written rationale. No silent deductions.",
     date: "2026-08-10",
     tag: "Methods",
+    claim: "No silent score deductions",
   },
   {
     id: "n3",
     title: "Knowledge marketplace preview: contributions & lived notes",
-    blurb: "Citizen science tracks, topic communities, and contribution bounties — non-clinical framing.",
+    blurb:
+      "Citizen science tracks, topic communities, and contribution bounties — non-clinical framing.",
     date: "2026-08-10",
     tag: "Marketplace",
+    claim: "Open calls · non-clinical",
   },
   {
     id: "n4",
@@ -553,6 +499,7 @@ export const news: NewsItem[] = [
     blurb: "Submit structured community notes; moderated before publication.",
     date: "2026-07-22",
     tag: "Call for notes",
+    claim: "Smoke-season check-ins open",
   },
 ];
 
@@ -576,46 +523,24 @@ export const seedReviews: Review[] = [
     studyId: "pfas-household-exposure-2024",
     author: "A. Chen",
     score: 74,
-    body: "Strong environmental sampling detail. Would like a larger rural comparison group before citing widely.",
-    date: "2026-06-28",
+    body: "Transparent protocol, but controls and sample size pull the score down for good reasons.",
+    date: "2026-06-02",
     detractors: [
       {
         criterion: "sample",
-        rationale: "Underpowered for well-type subgroups; treat multi-site claims cautiously.",
-      },
-      {
-        criterion: "controls",
-        rationale: "Occupational exposure not fully blocked in the model.",
+        rationale: "Rural-only sampling limits claims beyond foothill housing stock.",
       },
     ],
   },
-  {
-    id: "r3",
-    studyId: "chemical-sensitivity-methods-2022",
-    author: "J. Okonkwo",
-    score: 94,
-    body: "Best language guide I have seen for non-clinical participatory work. Should be required reading for contributors.",
-    date: "2026-05-02",
-  },
 ];
 
-export function getStudy(id: string) {
+export function getStudy(id: string): Study | undefined {
   return studies.find((s) => s.id === id);
 }
 
-export function scoreLabel(score: number) {
+export function scoreLabel(score: number): string {
   if (score >= 85) return "Strong";
   if (score >= 70) return "Solid";
   if (score >= 55) return "Mixed";
   return "Weak signal";
-}
-
-export function detractingCriteria(study: Study) {
-  return study.criteria.filter((c) => c.isDetracting || c.score <= 6);
-}
-
-export function averageCriterionScore(study: Study) {
-  if (!study.criteria.length) return study.score;
-  const avg = study.criteria.reduce((s, c) => s + c.score, 0) / study.criteria.length;
-  return Math.round(avg * 10);
 }

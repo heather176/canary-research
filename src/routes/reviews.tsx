@@ -50,16 +50,19 @@ function ReviewsPage() {
     setBody("");
     setDetractorKey("");
     setDetractorWhy("");
-    toast.success("Review saved on this practice site (local for now).");
+
+    toast.success("Review saved.");
   }
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <Toaster position="top-center" richColors />
-      <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">Reviews</h1>
+      <h1 className="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+        Reviews
+      </h1>
       <p className="mt-3 max-w-2xl text-muted">
-        Rate research like a careful tomato meter. If you dock points for model, controls, sample,
-        or other criteria — <strong className="text-ink">write the rationale</strong>.
+        Score research and require written rationales for detractors. Canary Points are only for
+        accounts and observation notes — not reviews.
       </p>
 
       <form
@@ -67,11 +70,11 @@ function ReviewsPage() {
         className="mt-8 space-y-4 rounded-[var(--radius-xl)] border border-border bg-surface p-6"
       >
         <div>
-          <label className="font-display text-sm font-semibold text-ink">Study</label>
+          <label className="font-display text-sm font-medium text-ink">Study</label>
           <select
             value={studyId}
             onChange={(e) => setStudyId(e.target.value)}
-            className="mt-2 h-12 w-full rounded-[var(--radius)] border border-border bg-bg px-3 text-fg outline-none ring-canary focus:ring-2"
+            className="mt-2 h-11 w-full rounded-[var(--radius)] border border-border bg-bg px-3"
           >
             {studies.map((s) => (
               <option key={s.id} value={s.id}>
@@ -82,18 +85,15 @@ function ReviewsPage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="font-display text-sm font-semibold text-ink">Your name</label>
+            <label className="font-display text-sm font-medium text-ink">Your name</label>
             <input
               value={author}
               onChange={(e) => setAuthor(e.target.value)}
-              className="mt-2 h-12 w-full rounded-[var(--radius)] border border-border bg-bg px-3 outline-none ring-canary focus:ring-2"
-              placeholder="Name or initials"
+              className="mt-2 h-11 w-full rounded-[var(--radius)] border border-border bg-bg px-3"
             />
           </div>
           <div>
-            <label className="font-display text-sm font-semibold text-ink">
-              Overall score: {score}/100
-            </label>
+            <label className="font-display text-sm font-medium text-ink">Score: {score}</label>
             <input
               type="range"
               min={0}
@@ -105,79 +105,78 @@ function ReviewsPage() {
           </div>
         </div>
         <div>
-          <label className="font-display text-sm font-semibold text-ink">Review</label>
+          <label className="font-display text-sm font-medium text-ink">Review</label>
           <textarea
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={4}
-            className="mt-2 w-full rounded-[var(--radius)] border border-border bg-bg px-3 py-3 outline-none ring-canary focus:ring-2"
-            placeholder="What was careful? What needs replication?"
+            className="mt-2 w-full rounded-[var(--radius)] border border-border bg-bg px-3 py-3"
+            placeholder="What holds up? What needs a written rationale?"
           />
         </div>
-        <div className="rounded-[var(--radius-lg)] border border-caution/30 bg-caution-soft/30 p-4">
-          <div className="font-display text-sm font-bold text-ink">Optional detractor + rationale</div>
-          <p className="mt-1 text-xs text-muted">
-            Flag model, controls, sample, measurement, etc. Rationale is required if you select one.
-          </p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="font-display text-sm font-medium text-ink">
+              Optional detractor criterion
+            </label>
             <select
               value={detractorKey}
               onChange={(e) => setDetractorKey(e.target.value as CriterionKey | "")}
-              className="h-11 rounded-[var(--radius)] border border-border bg-surface px-3 text-sm outline-none ring-canary focus:ring-2"
+              className="mt-2 h-11 w-full rounded-[var(--radius)] border border-border bg-bg px-3"
             >
-              <option value="">No specific detractor</option>
+              <option value="">None</option>
               {CRITERION_KEYS.map((k) => (
                 <option key={k} value={k}>
                   {CRITERION_LABELS[k]}
                 </option>
               ))}
             </select>
+          </div>
+          <div>
+            <label className="font-display text-sm font-medium text-ink">Detractor rationale</label>
             <input
               value={detractorWhy}
               onChange={(e) => setDetractorWhy(e.target.value)}
-              disabled={!detractorKey}
-              placeholder="Why does this hurt the score?"
-              className="h-11 rounded-[var(--radius)] border border-border bg-surface px-3 text-sm outline-none ring-canary focus:ring-2 disabled:opacity-50"
+              className="mt-2 h-11 w-full rounded-[var(--radius)] border border-border bg-bg px-3"
+              placeholder="Required if you flag a detractor"
             />
           </div>
         </div>
+        <p className="text-xs text-muted">Reviewing: {studyTitle}</p>
+
         <button
           type="submit"
-          className="inline-flex h-12 items-center rounded-full bg-ink px-6 font-display text-sm font-semibold text-canary hover:bg-ink-soft"
+          className="inline-flex h-11 items-center rounded-full bg-ink px-6 font-display text-sm font-medium text-canary"
         >
           Submit review
         </button>
-        <p className="text-xs text-muted">Reviewing: {studyTitle}</p>
       </form>
 
-      <section className="mt-10">
-        <h2 className="font-display text-xl font-bold text-ink">Recent reviews</h2>
-        <div className="mt-4 space-y-3">
-          {local.map((r) => {
-            const study = studies.find((s) => s.id === r.studyId);
-            return (
-              <article
-                key={r.id}
-                className="rounded-[var(--radius-lg)] border border-border bg-surface p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <div className="font-display font-semibold text-ink">{r.author}</div>
-                    <div className="text-sm text-muted">{study?.title ?? r.studyId}</div>
-                  </div>
-                  <div className="font-display text-sm font-bold text-ink">{r.score}/100</div>
-                </div>
-                <p className="mt-3 text-muted">{r.body}</p>
-                {r.detractors?.map((d, i) => (
-                  <p key={i} className="mt-2 rounded-[var(--radius)] bg-caution-soft/50 px-3 py-2 text-sm text-ink-soft">
-                    <span className="font-display font-semibold text-caution">{d.criterion}:</span>{" "}
-                    {d.rationale}
-                  </p>
-                ))}
-              </article>
-            );
-          })}
-        </div>
+      <section className="mt-10 space-y-3">
+        <h2 className="font-display text-xl font-medium text-ink">Recent reviews</h2>
+        {local.map((r) => {
+          const study = studies.find((s) => s.id === r.studyId);
+          return (
+            <article
+              key={r.id}
+              className="rounded-[var(--radius-lg)] border border-border bg-surface p-5"
+            >
+              <div className="flex flex-wrap justify-between gap-2 text-sm">
+                <span className="font-display font-medium text-ink">{r.author}</span>
+                <span className="text-muted">
+                  {r.date} · score {r.score}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted">{study?.title}</p>
+              <p className="mt-2 text-sm text-muted">{r.body}</p>
+              {r.detractors?.map((d, i) => (
+                <p key={i} className="mt-2 text-xs text-caution">
+                  <span className="font-medium">{d.criterion}:</span> {d.rationale}
+                </p>
+              ))}
+            </article>
+          );
+        })}
       </section>
     </div>
   );

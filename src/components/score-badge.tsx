@@ -72,12 +72,12 @@ export function ScoreBadge({ score, size = "md", showLabel = true, className }: 
             strokeDashoffset={offset}
           />
         </svg>
-        <span className={cn("absolute font-display font-bold tabular-nums", font, text)}>
+        <span className={cn("absolute font-display font-medium tabular-nums", font, text)}>
           {clamped}
         </span>
       </div>
       {showLabel && (
-        <span className={cn("font-display text-xs font-semibold tracking-wide uppercase", text)}>
+        <span className={cn("font-display text-[0.65rem] font-medium tracking-wide uppercase", text)}>
           {scoreLabel(clamped)}
         </span>
       )}

@@ -16,7 +16,7 @@ export function CriteriaPanel({ study }: { study: Study }) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-xl font-bold text-ink">Scoring criteria</h2>
+        <h2 className="font-display text-xl font-medium text-ink">Scoring criteria</h2>
         <p className="mt-1 text-sm text-muted">
           Each dimension is 0–10. <strong className="text-ink">Detracting factors require a written rationale</strong>{" "}
           (model, controls, sample, measurement, etc.). No silent deductions.
@@ -35,7 +35,7 @@ export function CriteriaPanel({ study }: { study: Study }) {
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-display font-semibold text-ink">
+              <div className="flex items-center gap-2 font-display font-medium text-ink">
                 {c.isDetracting || c.score <= 6 ? (
                   <AlertTriangle className="h-4 w-4 text-caution" aria-hidden />
                 ) : (
@@ -43,10 +43,10 @@ export function CriteriaPanel({ study }: { study: Study }) {
                 )}
                 {c.label}
               </div>
-              <div className="font-display text-sm font-bold tabular-nums text-ink">
+              <div className="font-display text-sm font-medium tabular-nums text-ink">
                 {c.score}/10
                 {(c.isDetracting || c.score <= 6) && (
-                  <span className="ml-2 rounded-full bg-caution-soft px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-caution">
+                  <span className="ml-2 rounded-full bg-caution-soft px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-wide text-caution">
                     Detractor
                   </span>
                 )}
@@ -59,7 +59,7 @@ export function CriteriaPanel({ study }: { study: Study }) {
               />
             </div>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              <span className="font-display font-semibold text-ink">Rationale: </span>
+              <span className="font-display font-medium text-ink">Rationale: </span>
               {c.rationale}
             </p>
           </div>
@@ -68,7 +68,7 @@ export function CriteriaPanel({ study }: { study: Study }) {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-[var(--radius-lg)] border border-border bg-bg-warm p-4">
-          <h3 className="font-display text-sm font-bold uppercase tracking-wide text-ink">
+          <h3 className="font-display text-sm font-medium uppercase tracking-wide text-ink">
             Strengths ({strengths.length})
           </h3>
           <ul className="mt-2 space-y-1 text-sm text-muted">
@@ -80,13 +80,13 @@ export function CriteriaPanel({ study }: { study: Study }) {
           </ul>
         </div>
         <div className="rounded-[var(--radius-lg)] border border-caution/30 bg-caution-soft/40 p-4">
-          <h3 className="font-display text-sm font-bold uppercase tracking-wide text-caution">
+          <h3 className="font-display text-sm font-medium uppercase tracking-wide text-caution">
             Detractors needing rationale ({detractors.length})
           </h3>
           <ul className="mt-2 space-y-2 text-sm text-ink-soft">
             {detractors.map((c) => (
               <li key={c.key}>
-                <span className="font-semibold text-ink">
+                <span className="font-medium text-ink">
                   {c.label} ({c.score}/10):
                 </span>{" "}
                 {c.rationale}

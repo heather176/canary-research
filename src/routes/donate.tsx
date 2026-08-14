@@ -12,7 +12,7 @@ function DonatePage() {
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-canary-soft text-ink">
           <HeartHandshake className="h-7 w-7" />
         </div>
-        <h1 className="mt-5 font-display text-3xl font-bold text-ink">Support research</h1>
+        <h1 className="mt-5 font-display text-3xl font-medium text-ink">Support research</h1>
         <p className="mt-3 text-muted leading-relaxed">
           Donations will help fund library curation, review moderation, and open observational
           research notes. Payment is not live on this practice site yet — Stripe can be wired
@@ -24,7 +24,7 @@ function DonatePage() {
               key={amt}
               type="button"
               disabled
-              className="h-12 rounded-full border border-border bg-bg font-display font-semibold text-ink-soft opacity-70"
+              className="h-12 rounded-full border border-border bg-bg font-display font-medium text-ink-soft opacity-70"
             >
               {amt}
             </button>
@@ -33,7 +33,7 @@ function DonatePage() {
         <button
           type="button"
           disabled
-          className="mt-4 h-12 w-full rounded-full bg-ink font-display text-sm font-semibold text-canary opacity-70"
+          className="mt-4 h-12 w-full rounded-full bg-ink font-display text-sm font-medium text-canary opacity-70"
         >
           Donate (coming soon)
         </button>
