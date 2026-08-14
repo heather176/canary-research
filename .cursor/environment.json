@@ -1,0 +1,17 @@
+{
+  "name": "Canary Research",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev",
+      "description": "Vite dev server (TanStack Start) on 0.0.0.0:8080 with the embedded PGLite database."
+    }
+  ],
+  "ports": [
+    {
+      "name": "app",
+      "port": 8080
+    }
+  ]
+}
