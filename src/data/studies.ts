@@ -464,6 +464,171 @@ export const studies: Study[] = [
       },
     ],
   },
+  {
+    id: "bpc-157-preclinical-tissue-2023",
+    title: "BPC-157 preclinical tissue-repair literature: signal vs. translation gap",
+    summary:
+      "Observational map of published BPC-157 reports on tendon, ligament, and gut tissue repair. Directional signals recur across animal models, but controlled human evidence is essentially absent and grey-market material identity is unverified. Non-clinical; not dosing guidance.",
+    field: "Peptide literature",
+    year: 2023,
+    score: 58,
+    reviewCount: 9,
+    badges: ["Observational", "Needs replication", "Preliminary"],
+    source: "Independent synthesis",
+    publishedAt: "2023-10-05",
+    topicIds: ["bpc-157", "peptides"],
+    claim: "Preclinical signal · human gap",
+    methodsNote:
+      "Observational literature map — not clinical, not dosing guidance, no sourcing. Aggregates published and preprint reports; grey-market material identity/purity is unverified and treated as a measurement limit.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 6,
+        isDetracting: false,
+        rationale:
+          "A tissue-repair pathway is plausibly stated and animal designs suit first-pass mechanism mapping, but the design cannot support human efficacy claims.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Many primary reports are small with variable or absent blinding, and positive-result publication bias is likely across the grey literature.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Evidence rests on small animal cohorts. No adequately powered human samples exist, so subgroup or dose-response power is not assessable.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 6,
+        isDetracting: false,
+        rationale:
+          "Some protocols and assays are reported, but raw data deposition and full exclusion rules are inconsistent across sources.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: false,
+        rationale:
+          "Academic sources disclose funding; secondary write-ups circulating in the grey-market space often do not, so disclosure is mixed.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Protocols and reported compound characterization vary between labs, and independent replications from deposited materials are scarce.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Grey-market BPC-157 has unknown identity, purity, and contamination status. Without independent characterization, it is unclear the studied substance is the labeled compound — a direct construct-validity problem.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 3,
+        isDetracting: true,
+        rationale:
+          "Findings come from rodent models and specific compound lots; extrapolation to humans, or to variable grey-market lots, is not supported.",
+      },
+    ],
+  },
+  {
+    id: "bpc-157-grey-market-identity-2024",
+    title: "Identity and purity of grey-market BPC-157 as a measurement limitation",
+    summary:
+      "Measurement-focused note on why unregulated ‘research-chemical’ BPC-157 undercuts observational claims: unverified identity, purity, and contamination. Grey-market prevalence is the reason to scrutinize the evidence, not an endorsement of use.",
+    field: "Peptide literature",
+    year: 2024,
+    score: 47,
+    reviewCount: 6,
+    badges: ["Observational", "Preliminary"],
+    source: "Canary methods desk",
+    publishedAt: "2024-05-19",
+    topicIds: ["bpc-157", "methods", "peptides"],
+    claim: "Identity/purity unverified",
+    methodsNote:
+      "Measurement-focused synthesis — non-clinical. Contains no sourcing, dosing, reconstitution, or vendor information; discusses identity/purity only as an evidence-quality issue.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 6,
+        isDetracting: false,
+        rationale:
+          "Framed as an evidence-quality analysis rather than an efficacy study, which is the appropriate design for the question asked.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Cross-source comparison cannot control for undocumented differences between grey-market lots and handling conditions.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Draws on a limited, non-random set of publicly available characterization reports; not a systematic market sample.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "The note publishes its inclusion logic and states its non-clinical scope explicitly.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 8,
+        isDetracting: false,
+        rationale: "No commercial attachment; no vendor or product is named or ranked.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 6,
+        isDetracting: false,
+        rationale:
+          "The appraisal approach is reusable, though the underlying grey-market inputs are not stable over time.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 2,
+        isDetracting: true,
+        rationale:
+          "The core finding: without independent identity and purity verification, any downstream observation may be measuring an unknown or contaminated substance rather than BPC-157.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 3,
+        isDetracting: true,
+        rationale:
+          "Because grey-market lots vary batch to batch, conclusions about one sample do not transfer to other material of the same label.",
+      },
+    ],
+  },
 ];
 
 export const news: NewsItem[] = [
@@ -529,6 +694,25 @@ export const seedReviews: Review[] = [
       {
         criterion: "sample",
         rationale: "Rural-only sampling limits claims beyond foothill housing stock.",
+      },
+    ],
+  },
+  {
+    id: "r3",
+    studyId: "bpc-157-preclinical-tissue-2023",
+    author: "J. Okafor",
+    score: 55,
+    body: "The preclinical directional signal is real, but the review is honest that it stays in animal models. The biggest limiter isn't enthusiasm — it's that grey-market material identity is unverified, so we don't actually know what was studied.",
+    date: "2026-08-13",
+    detractors: [
+      {
+        criterion: "measurement",
+        rationale:
+          "No independent identity/purity verification of the compound used in the cited work.",
+      },
+      {
+        criterion: "generalizability",
+        rationale: "Rodent-to-human translation is unsupported by the current record.",
       },
     ],
   },

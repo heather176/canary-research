@@ -128,6 +128,16 @@ export const topics: Topic[] = [
     notesLogged: 220,
     color: "ink",
   },
+  {
+    id: "bpc-157",
+    name: "BPC-157",
+    blurb:
+      "Open-literature signal mapping for BPC-157 — observational and non-clinical. Grey-market prevalence is why it is tracked here, not an endorsement; unknown identity, purity, and contamination of grey-market material are scored as measurement and generalizability limits. No sourcing, dosing, or protocols.",
+    members: 143,
+    openQuestions: 11,
+    notesLogged: 68,
+    color: "ink",
+  },
 ];
 
 export const experienceNotes: ExperienceNote[] = [
@@ -169,6 +179,16 @@ export const experienceNotes: ExperienceNote[] = [
     context: "Home renovation; confound log includes sleep debt and pollen count.",
     intensity: 7,
     tags: ["indoor", "renovation", "confound-log"],
+  },
+  {
+    id: "e5",
+    topicId: "bpc-157",
+    author: "Anonymous contributor",
+    date: "2026-08-12",
+    observation:
+      "Triaged 12 BPC-157 citations against Canary criteria: 11/12 were rodent models and none were powered for human outcomes. Flagged the animal-to-human translation gap for the library.",
+    context: "Literature-reading log only — no personal-use or dosing observations recorded.",
+    tags: ["literature-triage", "translation-gap", "non-clinical"],
   },
 ];
 
@@ -212,6 +232,17 @@ export const threads: Thread[] = [
     replies: 7,
     excerpt: "If controls score ≤6, the rationale field is required. Share your wording patterns.",
     tags: ["scoring", "transparency"],
+  },
+  {
+    id: "t5",
+    topicId: "bpc-157",
+    title: "How should we tag ‘identity unverified’ for grey-market compound studies?",
+    author: "methods desk",
+    date: "2026-08-12",
+    replies: 6,
+    excerpt:
+      "Proposal: when a study relies on unregulated material of unknown identity/purity, that is a measurement detractor by default — never a sourcing discussion.",
+    tags: ["measurement", "grey-market", "coding"],
   },
 ];
 

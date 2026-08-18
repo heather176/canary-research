@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Atom,
   BookOpen,
   Droplets,
   FlaskConical,
@@ -77,6 +78,7 @@ const fieldIcons: Record<string, LucideIcon> = {
   "Air quality": Wind,
   "Water & infrastructure": Droplets,
   Methods: BookOpen,
+  "Peptide literature": Atom,
   default: FlaskConical,
 };
 
@@ -86,6 +88,7 @@ const fieldTones: Record<string, "canary" | "ink" | "fresh" | "warm"> = {
   "Air quality": "ink",
   "Water & infrastructure": "canary",
   Methods: "ink",
+  "Peptide literature": "ink",
 };
 
 export function studyThumbMeta(field: string): {
@@ -131,5 +134,6 @@ export function defaultStudyClaim(field: string, score: number): string {
   if (field.includes("Environmental") || field.includes("PFAS"))
     return `Exposure signal · score ${score}`;
   if (field.includes("Methods")) return `Methods note · score ${score}`;
+  if (field.includes("Peptide")) return `Literature signal · score ${score}`;
   return `Research score ${score}`;
 }
