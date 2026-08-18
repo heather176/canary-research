@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getTopic, notesForTopic, threadsForTopic } from "@/data/community";
 import { studies } from "@/data/studies";
-import { getPeptide } from "@/data/peptides";
+import { getPeptide, getPeptideSource } from "@/data/peptides";
 import { StudyCard } from "@/components/study-card";
 import { PeptideProfile } from "@/components/peptide-profile";
+import { PeptideSources } from "@/components/peptide-sources";
 
 export const Route = createFileRoute("/topics/$id")({
   component: TopicDetailPage,
@@ -19,6 +20,7 @@ function TopicDetailPage() {
   const related = studies.filter((s) => s.topicIds.includes(id));
 
   const peptide = getPeptide(id);
+  const peptideSource = getPeptideSource(id);
   const researchScore =
     related.length > 0
       ? Math.round(related.reduce((sum, s) => sum + s.score, 0) / related.length)
@@ -42,12 +44,13 @@ function TopicDetailPage() {
       </div>
 
       {peptide && (
-        <div className="mt-8">
+        <div className="mt-8 space-y-4">
           <PeptideProfile
             peptide={peptide}
             researchScore={researchScore}
             studyCount={related.length}
           />
+          {peptideSource && <PeptideSources peptide={peptide} source={peptideSource} />}
         </div>
       )}
 

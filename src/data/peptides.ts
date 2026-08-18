@@ -247,3 +247,52 @@ export function getPeptide(id: string): Peptide | undefined {
 
 /** Highest research-relevant scale for the pre-clinical index (for bar widths). */
 export const PRECLINICAL_INDEX_MAX = 1000;
+
+/**
+ * Literature-source metadata per peptide.
+ *
+ * The library summaries are syntheses of the public literature, so rather than
+ * pin fragile per-article PMIDs we link to the LIVE PubMed search for each
+ * compound — those results stay current. `lastParsedAt` is when the Canary desk
+ * last reviewed that search; the cadence is weekly.
+ */
+export type PeptideSource = {
+  /** Base PubMed query term for the compound. */
+  pubmedTerm: string;
+  /** ISO date the Canary desk last parsed this peptide's literature. */
+  lastParsedAt: string;
+};
+
+/** Automated re-parse cadence, in days. */
+export const PARSE_CADENCE_DAYS = 7;
+
+export const PEPTIDE_SOURCES: Record<string, PeptideSource> = {
+  "bpc-157": { pubmedTerm: "BPC-157", lastParsedAt: "2026-08-14" },
+  "tb-500": { pubmedTerm: "TB-500 OR thymosin beta-4 fragment", lastParsedAt: "2026-08-14" },
+  "ghk-cu": { pubmedTerm: "GHK-Cu OR glycyl-histidyl-lysine copper", lastParsedAt: "2026-08-14" },
+  ipamorelin: { pubmedTerm: "Ipamorelin", lastParsedAt: "2026-08-14" },
+  "cjc-1295": { pubmedTerm: "CJC-1295 OR modified GRF 1-29", lastParsedAt: "2026-08-14" },
+  "pt-141": { pubmedTerm: "bremelanotide OR PT-141", lastParsedAt: "2026-08-14" },
+  semax: { pubmedTerm: "Semax", lastParsedAt: "2026-08-14" },
+  semaglutide: { pubmedTerm: "Semaglutide", lastParsedAt: "2026-08-16" },
+  tirzepatide: { pubmedTerm: "Tirzepatide", lastParsedAt: "2026-08-16" },
+  "melanotan-ii": { pubmedTerm: "Melanotan II", lastParsedAt: "2026-08-14" },
+};
+
+export function getPeptideSource(id: string): PeptideSource | undefined {
+  return PEPTIDE_SOURCES[id];
+}
+
+/** Build a live PubMed search URL for a query term. */
+export function pubmedUrl(term: string): string {
+  return `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term)}`;
+}
+
+/** Curated live-search links (all results, reviews, clinical trials) for a term. */
+export function pubmedLinks(term: string): { label: string; url: string }[] {
+  return [
+    { label: "All results", url: pubmedUrl(term) },
+    { label: "Reviews", url: pubmedUrl(`(${term}) AND review[pt]`) },
+    { label: "Clinical trials", url: pubmedUrl(`(${term}) AND clinical trial[pt]`) },
+  ];
+}

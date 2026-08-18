@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ExternalLink } from "lucide-react";
 import { getStudy, seedReviews } from "@/data/studies";
 import { getTopic } from "@/data/community";
+import { getPeptideSource, pubmedUrl } from "@/data/peptides";
 import { ScoreBadge } from "@/components/score-badge";
 import { BadgePill } from "@/components/badge-pill";
 import { CriteriaPanel } from "@/components/criteria-panel";
@@ -15,6 +17,9 @@ function StudyDetailPage() {
   if (!study) throw notFound();
 
   const reviews = seedReviews.filter((r) => r.studyId === study.id);
+
+  const peptideSourceId = study.topicIds.find((tid) => getPeptideSource(tid));
+  const peptideSource = peptideSourceId ? getPeptideSource(peptideSourceId) : undefined;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
@@ -38,6 +43,17 @@ function StudyDetailPage() {
               <span className="font-display font-medium text-ink">Methods: </span>
               {study.methodsNote}
             </p>
+          )}
+          {peptideSource && (
+            <a
+              href={pubmedUrl(peptideSource.pubmedTerm)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline-offset-4 hover:underline"
+            >
+              Literature on PubMed
+              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+            </a>
           )}
           <div className="mt-5 flex flex-wrap gap-2">
             {study.badges.map((b) => (
