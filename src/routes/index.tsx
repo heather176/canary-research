@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import { news, studies } from "@/data/studies";
 import { topics, contributions } from "@/data/community";
+import { getPeptide } from "@/data/peptides";
+import { CategoryBadge } from "@/components/peptide-meta";
 import { StudyCard } from "@/components/study-card";
 import { ScoreBadge } from "@/components/score-badge";
 import { NewsCard } from "@/components/news-card";
@@ -144,25 +146,34 @@ function HomePage() {
               as measurement and generalizability limits. Observational only; no dosing or sourcing.
             </p>
             <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {peptideTopics.map((t) => (
-                <Link
-                  key={t.id}
-                  to="/topics/$id"
-                  params={{ id: t.id }}
-                  className="group flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-surface px-4 py-3 transition hover:border-border-strong hover:shadow-sm"
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate font-display text-[0.95rem] font-medium text-ink">
-                      {t.name}
+              {peptideTopics.map((t) => {
+                const peptide = getPeptide(t.id);
+                return (
+                  <Link
+                    key={t.id}
+                    to="/topics/$id"
+                    params={{ id: t.id }}
+                    className="group flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-surface px-4 py-3 transition hover:border-border-strong hover:shadow-sm"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-[0.95rem] font-medium text-ink">
+                        {t.name}
+                      </span>
+                      {peptide ? (
+                        <CategoryBadge category={peptide.category} size="sm" className="mt-1" />
+                      ) : (
+                        <span className="block text-xs text-muted">
+                          {t.notesLogged} notes logged
+                        </span>
+                      )}
                     </span>
-                    <span className="block text-xs text-muted">{t.notesLogged} notes logged</span>
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
-                    strokeWidth={1.75}
-                  />
-                </Link>
-              ))}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
+                      strokeWidth={1.75}
+                    />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

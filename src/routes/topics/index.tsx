@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { topics } from "@/data/community";
+import { getPeptide } from "@/data/peptides";
+import { AminoAcidStrip, CategoryBadge } from "@/components/peptide-meta";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/topics/")({
@@ -7,28 +9,42 @@ export const Route = createFileRoute("/topics/")({
 });
 
 function TopicCard({ t }: { t: (typeof topics)[number] }) {
+  const peptide = t.kind === "peptide" ? getPeptide(t.id) : undefined;
   return (
     <Link
       to="/topics/$id"
       params={{ id: t.id }}
       className="group rounded-[var(--radius-lg)] border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[0_12px_30px_-20px_rgba(80,68,88,0.4)]"
     >
-      <div
-        className={cn(
-          "mb-3 inline-flex rounded-full px-2.5 py-1 font-display text-[0.65rem] font-medium uppercase tracking-wide",
-          t.kind === "peptide"
-            ? "bg-caution-soft text-caution"
-            : t.color === "canary"
+      {peptide ? (
+        <CategoryBadge category={peptide.category} size="sm" className="mb-3" />
+      ) : (
+        <div
+          className={cn(
+            "mb-3 inline-flex rounded-full px-2.5 py-1 font-display text-[0.65rem] font-medium uppercase tracking-wide",
+            t.color === "canary"
               ? "bg-canary-soft text-ink"
               : t.color === "fresh"
                 ? "bg-fresh-soft text-fresh"
                 : "bg-surface-muted text-ink",
-        )}
-      >
-        {t.kind === "peptide" ? "Peptide · observational" : "Community"}
-      </div>
+          )}
+        >
+          Community
+        </div>
+      )}
       <h2 className="font-display text-lg font-medium text-ink group-hover:underline">{t.name}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{t.blurb}</p>
+      {peptide && (
+        <div className="mt-2.5">
+          <AminoAcidStrip
+            sequence={peptide.sequence}
+            more={peptide.sequenceMore}
+            category={peptide.category}
+            max={8}
+            size="sm"
+          />
+        </div>
+      )}
+      <p className="mt-2.5 text-sm leading-relaxed text-muted">{t.blurb}</p>
       <div className="mt-4 flex flex-wrap gap-3 border-t border-border pt-3 text-xs font-medium text-muted">
         <span>{t.members} members</span>
         <span>{t.openQuestions} questions</span>

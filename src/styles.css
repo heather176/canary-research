@@ -29,9 +29,18 @@
   --color-dim: #74757f;
   --color-dim-soft: #ebecef;
 
+  /* Peptide category accents (used on category chips + amino-acid icons). */
+  --color-metabolic: #3b60b0;
+  --color-metabolic-soft: #e7ecf8;
+  --color-melano: #7a4fb0;
+  --color-melano-soft: #efe8f9;
+  --color-neuro: #1f8a86;
+  --color-neuro-soft: #e2f2f1;
+
   /* Research library: Source Serif 4 titles, IBM Plex Sans UI/body */
   --font-display: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --radius-sm: 0.5rem;
   --radius: 0.875rem;
