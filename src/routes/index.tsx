@@ -23,6 +23,7 @@ function HomePage() {
   const top = featured[0];
   const openCalls = contributions.filter((c) => c.status === "open").length;
   const topThumb = top ? studyThumbMeta(top.field) : null;
+  const peptideTopics = topics.filter((t) => t.kind === "peptide");
 
   return (
     <div>
@@ -115,6 +116,57 @@ function HomePage() {
           )}
         </div>
       </section>
+
+      {peptideTopics.length > 0 && (
+        <section className="border-b border-border bg-bg-warm/40">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-caution-soft text-caution ring-1 ring-caution/20">
+                  <FlaskConical className="h-[1.05rem] w-[1.05rem]" strokeWidth={1.65} />
+                </span>
+                <h2 className="font-display text-2xl font-medium tracking-tight text-ink">
+                  Peptides (observational library)
+                </h2>
+              </div>
+              <Link
+                to="/topics"
+                className="hidden items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline sm:inline-flex"
+              >
+                All topics <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+            </div>
+            <p className="max-w-3xl text-sm leading-relaxed text-muted">
+              Literature and community hubs for peptides commonly circulating in the unregulated
+              grey-market space. Tracked to <span className="font-medium text-ink">score the
+              evidence and require detractor rationales</span> — not an endorsement, catalog, or
+              how-to. Unknown identity, purity, and contamination of grey-market material are scored
+              as measurement and generalizability limits. Observational only; no dosing or sourcing.
+            </p>
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {peptideTopics.map((t) => (
+                <Link
+                  key={t.id}
+                  to="/topics/$id"
+                  params={{ id: t.id }}
+                  className="group flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-border bg-surface px-4 py-3 transition hover:border-border-strong hover:shadow-sm"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate font-display text-[0.95rem] font-medium text-ink">
+                      {t.name}
+                    </span>
+                    <span className="block text-xs text-muted">{t.notesLogged} notes logged</span>
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">

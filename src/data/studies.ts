@@ -629,6 +629,753 @@ export const studies: Study[] = [
       },
     ],
   },
+  {
+    id: "tb-500-preclinical-repair-2023",
+    title: "TB-500 tissue-repair claims rest on preclinical and veterinary sources",
+    summary:
+      "Observational map of TB-500 (a synthetic thymosin β4 fragment) reports on tissue repair and recovery, drawn largely from animal and veterinary literature. Human evidence is minimal and grey-market material identity is unverified. Non-clinical.",
+    field: "Peptide literature",
+    year: 2023,
+    score: 50,
+    reviewCount: 7,
+    badges: ["Observational", "Needs replication", "Preliminary"],
+    source: "Independent synthesis",
+    publishedAt: "2023-07-14",
+    topicIds: ["tb-500", "peptides"],
+    claim: "Preclinical/vet signal · human gap",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Grey-market material identity, purity, and vehicle are unverified and treated as measurement and reproducibility limits.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Mechanistic claims are inferred from thymosin β4 biology and animal models; the circulating fragment's effects are not established in humans by controlled designs.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Primary reports are small animal studies with variable blinding; co-interventions and recovery confounds are rarely controlled.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Evidence rests on small animal cohorts; there are no adequately powered human samples.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Compound characterization and assay details are often incomplete in the secondary sources that circulate in the grey-market space.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Some circulating write-ups are vendor-adjacent with undisclosed commercial interest; disclosure is inconsistent.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Peptide sequence and lot are not deposited, and unregistered grey-market material prevents independent labs from re-running the work.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Grey-market TB-500 identity and purity are unverified; it is unclear the studied substance matches the labeled fragment.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 3,
+        isDetracting: true,
+        rationale:
+          "Animal and veterinary results, tied to specific lots, do not transfer to human populations.",
+      },
+    ],
+  },
+  {
+    id: "ghk-cu-topical-invitro-2022",
+    title: "GHK-Cu skin and repair signals are strongest topically and in vitro",
+    summary:
+      "Map of GHK-Cu (copper tripeptide) literature, most credible in topical/cosmetic and in vitro settings. Observational and non-clinical; systemic grey-market use is unsupported and injectable material identity is unverified.",
+    field: "Peptide literature",
+    year: 2022,
+    score: 61,
+    reviewCount: 11,
+    badges: ["Observational", "Community reviewed", "Preliminary"],
+    source: "Independent synthesis",
+    publishedAt: "2022-09-08",
+    topicIds: ["ghk-cu", "peptides"],
+    claim: "Topical/in vitro signal",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Distinguishes topical/in vitro evidence from unsupported systemic grey-market use; injectable material identity/purity is treated as a measurement limit.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 7,
+        isDetracting: false,
+        rationale:
+          "Plausible mechanisms exist for topical wound/skin models, and in vitro designs are appropriate for the cosmetic-science questions asked.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Cosmetic studies vary in controls, and systemic-use claims lack controlled human data entirely.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Samples are small and few controlled trials address systemic outcomes.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 7,
+        isDetracting: false,
+        rationale:
+          "Cosmetic-science literature frequently reports formulations, assays, and endpoints.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Portions of the evidence are industry- or cosmetic-brand-sponsored; disclosure is mixed.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Topical results are broadly reproducible, but grey-market injectable lots are neither deposited nor independently verified.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market GHK-Cu identity, purity, and copper-complex stability are unverified, so the construct is uncertain for systemic use.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Topical and in vitro findings do not generalize to systemic use in humans.",
+      },
+    ],
+  },
+  {
+    id: "ipamorelin-gh-secretagogue-2021",
+    title: "Ipamorelin: mechanism is characterized, outcome evidence is thin",
+    summary:
+      "Literature map for Ipamorelin, a selective growth-hormone secretagogue. Mechanistic and short-term pharmacokinetic data exist, but controlled outcome evidence is limited and grey-market material identity is unverified. Non-clinical.",
+    field: "Peptide literature",
+    year: 2021,
+    score: 55,
+    reviewCount: 8,
+    badges: ["Observational", "Needs replication"],
+    source: "Independent synthesis",
+    publishedAt: "2021-11-30",
+    topicIds: ["ipamorelin", "peptides"],
+    claim: "Mechanism > outcomes",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Grey-market material identity/purity is unverified and treated as a measurement limit.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 7,
+        isDetracting: false,
+        rationale:
+          "The selective GH-secretagogue mechanism is reasonably characterized in early pharmacology.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Controlled human outcome studies are scarce; short pharmacokinetic studies dominate the record.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Samples are small and long-term data are limited.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Pharmacology is described in primary sources, but grey-market products lack characterization.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Secondary sources circulating with the compound are frequently vendor-adjacent; disclosure is inconsistent.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Sequence and lot for grey-market material are not deposited, blocking independent replication.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market Ipamorelin identity and purity are unverified against the labeled peptide.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Short-term and mechanistic results do not establish population-level outcomes.",
+      },
+    ],
+  },
+  {
+    id: "cjc-1295-dac-distinction-2022",
+    title: "CJC-1295 with and without DAC: distinct molecules, shared uncertainty",
+    summary:
+      "Map treating CJC-1295 with DAC (long-acting) and without DAC (mod GRF 1-29) as distinct in methods, since their half-lives differ. Controlled outcome data are sparse and grey-market identity — including DAC status — is unverified. Non-clinical.",
+    field: "Peptide literature",
+    year: 2022,
+    score: 50,
+    reviewCount: 6,
+    badges: ["Observational", "Needs replication", "Preliminary"],
+    source: "Independent synthesis",
+    publishedAt: "2022-03-22",
+    topicIds: ["cjc-1295", "peptides"],
+    claim: "DAC vs no-DAC · sparse outcomes",
+    methodsNote:
+      "Non-clinical literature map. Treats CJC-1295 with DAC and without DAC (mod GRF 1-29) as distinct molecules with different half-lives; no dosing or sourcing. Grey-market identity, purity, and DAC status are unverified.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "The GHRH-analog mechanism is plausible, but DAC versus non-DAC changes kinetics, so a single pooled claim is not well specified.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "There is minimal controlled human outcome data; most reports are uncontrolled.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Evidence draws on small early-phase samples with no powered outcome cohorts.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market products rarely specify DAC status or provide compound characterization.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Vendor-adjacent sources are common and disclosure is inconsistent.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Material is unregistered; sequence, lot, and DAC status are not deposited for independent verification.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Grey-market identity/purity plus DAC-status ambiguity mean the studied substance may not match the label.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Early kinetic observations do not transfer to outcomes or to broader populations.",
+      },
+    ],
+  },
+  {
+    id: "pt-141-bremelanotide-evidence-2023",
+    title: "PT-141 / bremelanotide: approved-drug evidence vs. grey-market material",
+    summary:
+      "Map distinguishing regulated bremelanotide clinical evidence from unverified grey-market PT-141. The regulated pathway has controlled trials; grey-market material identity and purity are unverified. Observational and non-clinical.",
+    field: "Peptide literature",
+    year: 2023,
+    score: 63,
+    reviewCount: 12,
+    badges: ["Observational", "Community reviewed"],
+    source: "Independent synthesis",
+    publishedAt: "2023-04-11",
+    topicIds: ["pt-141", "peptides"],
+    claim: "Approved-drug ≠ grey-market",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Separates the regulated approved-drug evidence base from unverified grey-market material, whose identity/purity is treated as a measurement limit.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "The melanocortin-agonist mechanism is well characterized and controlled approved-drug trials exist for the regulated product.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 7,
+        isDetracting: false,
+        rationale:
+          "Regulated trials used randomized controls; the grey-market context, by contrast, has none.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Approved-indication trials are bounded, and there is no population data for grey-market material.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 7,
+        isDetracting: false,
+        rationale:
+          "The regulated evidence is published and auditable; grey-market supply is not.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Grey-market write-ups are often vendor-affiliated with mixed disclosure.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market lots are unregistered and undeposited, so independent verification is not possible.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market PT-141 identity and purity are unverified against the approved molecule.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Approved-indication evidence does not generalize to unsanctioned grey-market use.",
+      },
+    ],
+  },
+  {
+    id: "semax-neuro-literature-2021",
+    title: "Semax neuro/cognitive literature: replication and access gaps",
+    summary:
+      "Map of Semax research, concentrated in Russian-language sources with limited independent Western replication. Observational and non-clinical; grey-market identity and purity are unverified.",
+    field: "Peptide literature",
+    year: 2021,
+    score: 51,
+    reviewCount: 7,
+    badges: ["Observational", "Needs replication", "Preliminary"],
+    source: "Independent synthesis",
+    publishedAt: "2021-05-27",
+    topicIds: ["semax", "peptides"],
+    claim: "Limited independent replication",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Much primary work is untranslated; grey-market identity/purity is treated as a measurement and reproducibility limit.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Proposed neurotrophic mechanisms are reasonable but not independently established outside the originating literature.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Many studies are small with variable controls and blinding.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Samples are small and independent cohorts are limited.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Primary data and protocols are often inaccessible or untranslated, limiting external appraisal.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Disclosure is inconsistent across the available sources.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Independent replications are few and grey-market lots are undeposited.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Grey-market Semax identity and purity are unverified against the labeled peptide.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Narrow study contexts do not transfer to general populations.",
+      },
+    ],
+  },
+  {
+    id: "semaglutide-approved-vs-greymarket-2024",
+    title: "Semaglutide: strong approved-drug evidence, grey-market identity risk",
+    summary:
+      "Map separating robust peer-reviewed evidence for approved semaglutide from unverified grey-market/compounded material. The regulated evidence base is strong; grey-market supply carries identity, purity, and concentration risk. Observational and non-clinical — not dosing guidance.",
+    field: "Peptide literature",
+    year: 2024,
+    score: 66,
+    reviewCount: 19,
+    badges: ["High quality", "Community reviewed", "Observational"],
+    source: "Independent synthesis",
+    publishedAt: "2024-02-15",
+    topicIds: ["semaglutide", "peptides"],
+    claim: "Approved evidence strong · grey-market risk",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Distinguishes the approved drug's peer-reviewed evidence from unverified grey-market/compounded material, whose identity, purity, and concentration are treated as measurement and reproducibility limits.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 9,
+        isDetracting: false,
+        rationale:
+          "Mechanism and the approved-drug trial design are well established in the peer-reviewed record.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "Large randomized controlled trials underpin the approved indication.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "Approved-drug trials are well powered with sizeable populations.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "The regulated evidence is published and auditable.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Much secondary grey-market content is vendor- or affiliate-driven; disclosure is mixed.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market and compounded lots are unregistered and not deposited for independent verification.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Grey-market/compounded semaglutide identity, purity, and concentration are unverified — the material may not match the labeled molecule.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Approved-drug trial results do not transfer to unverified grey-market material or to off-trial use.",
+      },
+    ],
+  },
+  {
+    id: "tirzepatide-approved-vs-greymarket-2024",
+    title: "Tirzepatide: robust trials for the approved drug, unverified grey-market copies",
+    summary:
+      "Map distinguishing the approved dual GIP/GLP-1 agonist's peer-reviewed evidence from grey-market/compounded versions of unknown identity and purity. Observational and non-clinical.",
+    field: "Peptide literature",
+    year: 2024,
+    score: 65,
+    reviewCount: 16,
+    badges: ["High quality", "Community reviewed", "Observational"],
+    source: "Independent synthesis",
+    publishedAt: "2024-06-09",
+    topicIds: ["tirzepatide", "peptides"],
+    claim: "Approved trials ≠ grey-market copies",
+    methodsNote:
+      "Observational literature map — non-clinical, no dosing or sourcing. Separates the approved dual-agonist's peer-reviewed evidence from unverified grey-market/compounded copies, whose identity/purity is treated as a measurement and reproducibility limit.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 9,
+        isDetracting: false,
+        rationale:
+          "The dual-agonist mechanism and trial design are well characterized in peer-reviewed work.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "Large randomized controlled trials support the approved indication.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "Approved-drug trials are adequately powered.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 8,
+        isDetracting: false,
+        rationale:
+          "The regulated evidence base is published and auditable.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Grey-market secondary content is frequently vendor-affiliated; disclosure is mixed.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Grey-market and compounded lots are unregistered and undeposited, blocking independent verification.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Grey-market tirzepatide identity, purity, and concentration are unverified against the approved molecule.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "Approved-trial evidence does not transfer to unverified grey-market material.",
+      },
+    ],
+  },
+  {
+    id: "melanotan-ii-safety-signals-2023",
+    title: "Melanotan II: grey-market prevalence and published adverse-signal reports",
+    summary:
+      "Map of Melanotan II literature — an unapproved melanocortin agonist widely circulated grey-market. Case reports and observational sources note adverse signals; material identity and purity are unverified. Non-clinical; not safety or dosing guidance.",
+    field: "Peptide literature",
+    year: 2023,
+    score: 44,
+    reviewCount: 9,
+    badges: ["Observational", "Preliminary"],
+    source: "Canary methods desk",
+    publishedAt: "2023-08-30",
+    topicIds: ["melanotan-ii", "peptides"],
+    claim: "Unapproved · adverse-signal reports",
+    methodsNote:
+      "Non-clinical literature map. Summarizes published case reports and observational sources; contains no sourcing, dosing, or protocols. Grey-market prevalence is framed as a reason for scrutiny, not endorsement.",
+    criteria: [
+      {
+        key: "model",
+        label: "Model / design",
+        score: 5,
+        isDetracting: true,
+        rationale:
+          "The mechanism is known, but there is no controlled outcome framework for the grey-market use pattern.",
+      },
+      {
+        key: "controls",
+        label: "Controls & confounds",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "The evidence is largely uncontrolled case reports without confound adjustment.",
+      },
+      {
+        key: "sample",
+        label: "Sample & power",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Sources are small, non-random case series.",
+      },
+      {
+        key: "transparency",
+        label: "Transparency",
+        score: 6,
+        isDetracting: true,
+        rationale:
+          "Case reports vary in detail, and the grey-market material involved is typically undocumented.",
+      },
+      {
+        key: "conflicts",
+        label: "Conflicts of interest",
+        score: 7,
+        isDetracting: false,
+        rationale:
+          "Independent case reports and poison-center sources are typically non-commercial.",
+      },
+      {
+        key: "reproducibility",
+        label: "Reproducibility",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Material is unregistered with no deposited lots, so reports cannot be independently reconciled.",
+      },
+      {
+        key: "measurement",
+        label: "Measurement validity",
+        score: 3,
+        isDetracting: true,
+        rationale:
+          "Grey-market Melanotan II identity, purity, and contamination are unverified.",
+      },
+      {
+        key: "generalizability",
+        label: "Generalizability",
+        score: 4,
+        isDetracting: true,
+        rationale:
+          "Case reports do not establish population-level estimates.",
+      },
+    ],
+  },
 ];
 
 export const news: NewsItem[] = [

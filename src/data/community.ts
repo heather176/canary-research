@@ -8,6 +8,12 @@ export type Topic = {
   openQuestions: number;
   notesLogged: number;
   color: "canary" | "ink" | "fresh";
+  /**
+   * Grey-market peptide observational-literature hub. Surfaced first on Home
+   * and /topics as the "Peptides (observational library)" cluster. Topic +
+   * literature objects only — never products, sourcing, or dosing.
+   */
+  kind?: "peptide";
 };
 
 export type ExperienceNote = {
@@ -137,6 +143,106 @@ export const topics: Topic[] = [
     openQuestions: 11,
     notesLogged: 68,
     color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "tb-500",
+    name: "TB-500 (thymosin β4 fragment)",
+    blurb:
+      "Observational literature map for TB-500, a synthetic thymosin β4 fragment. Non-clinical; the evidence base is largely preclinical and veterinary. Grey-market identity and purity are scored as measurement and reproducibility limits. No sourcing, dosing, or protocols.",
+    members: 96,
+    openQuestions: 8,
+    notesLogged: 41,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "ghk-cu",
+    name: "GHK-Cu",
+    blurb:
+      "Signal mapping for the copper tripeptide GHK-Cu, strongest in topical/cosmetic and in vitro work. Observational and non-clinical; systemic grey-market use is unsupported and material identity/purity is tracked as a measurement limit. No sourcing or dosing.",
+    members: 121,
+    openQuestions: 9,
+    notesLogged: 57,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "ipamorelin",
+    name: "Ipamorelin",
+    blurb:
+      "Literature map for the growth-hormone secretagogue Ipamorelin. Observational and non-clinical; short-term mechanism/PK data exist but outcome evidence is limited, and unverified grey-market material is scored under measurement and generalizability. No dosing or sourcing.",
+    members: 88,
+    openQuestions: 7,
+    notesLogged: 33,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "cjc-1295",
+    name: "CJC-1295 (± DAC)",
+    blurb:
+      "Observational literature hub for CJC-1295, with and without DAC treated as distinct in methods notes (different half-lives). Non-clinical; grey-market identity, purity, and DAC-status ambiguity are scored as measurement/reproducibility limits. No dosing, sourcing, or protocols.",
+    members: 79,
+    openQuestions: 6,
+    notesLogged: 28,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "pt-141",
+    name: "PT-141 (bremelanotide)",
+    blurb:
+      "Literature map for the melanocortin agonist PT-141 / bremelanotide. Observational and non-clinical; distinguishes regulated approved-drug evidence from unverified grey-market material, which is scored under measurement and reproducibility. No dosing or sourcing.",
+    members: 134,
+    openQuestions: 10,
+    notesLogged: 62,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "semax",
+    name: "Semax",
+    blurb:
+      "Signal mapping for Semax, studied mainly in Russian-language literature with limited independent Western replication. Observational and non-clinical; grey-market identity/purity is scored as a measurement and reproducibility limit. No dosing or sourcing.",
+    members: 71,
+    openQuestions: 6,
+    notesLogged: 24,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "semaglutide",
+    name: "Semaglutide",
+    blurb:
+      "Observational literature map separating robust peer-reviewed evidence for the approved drug from unverified grey-market/compounded material. Non-clinical; identity, purity, and concentration of grey-market supply are scored as measurement/reproducibility limits. No dosing or sourcing.",
+    members: 203,
+    openQuestions: 14,
+    notesLogged: 98,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "tirzepatide",
+    name: "Tirzepatide",
+    blurb:
+      "Literature map distinguishing the approved dual GIP/GLP-1 agonist's peer-reviewed evidence from unverified grey-market/compounded versions. Observational and non-clinical; grey-market identity/purity is scored as a measurement/reproducibility limit. No dosing or sourcing.",
+    members: 188,
+    openQuestions: 13,
+    notesLogged: 84,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "melanotan-ii",
+    name: "Melanotan II",
+    blurb:
+      "Observational literature map for the melanocortin agonist Melanotan II — unapproved and widely circulated grey-market. Non-clinical; identity/purity/contamination and published adverse-signal reports are scored under measurement and generalizability. No sourcing or dosing.",
+    members: 112,
+    openQuestions: 11,
+    notesLogged: 47,
+    color: "ink",
+    kind: "peptide",
   },
 ];
 
