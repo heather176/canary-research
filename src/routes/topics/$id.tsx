@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getTopic, notesForTopic, threadsForTopic } from "@/data/community";
+import { getTopic, isPeptideTopic, notesForTopic, threadsForTopic } from "@/data/community";
+import { getPeptide } from "@/data/peptides";
 import { studies } from "@/data/studies";
+import { PeptideHub } from "@/components/peptide-hub";
 import { StudyCard } from "@/components/study-card";
 
 export const Route = createFileRoute("/topics/$id")({
@@ -15,6 +17,12 @@ function TopicDetailPage() {
   const notes = notesForTopic(id);
   const topicThreads = threadsForTopic(id);
   const related = studies.filter((s) => s.topicIds.includes(id));
+
+  if (isPeptideTopic(topic)) {
+    const peptide = getPeptide(id);
+    if (!peptide) throw notFound();
+    return <PeptideHub topic={topic} peptide={peptide} />;
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">

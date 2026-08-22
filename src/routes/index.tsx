@@ -8,7 +8,9 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { news, studies } from "@/data/studies";
-import { topics, contributions } from "@/data/community";
+import { communityTopics, contributions, peptideTopics } from "@/data/community";
+import { getPeptide } from "@/data/peptides";
+import { CategoryBadge } from "@/components/peptide-meta";
 import { StudyCard } from "@/components/study-card";
 import { ScoreBadge } from "@/components/score-badge";
 import { NewsCard } from "@/components/news-card";
@@ -23,6 +25,8 @@ function HomePage() {
   const top = featured[0];
   const openCalls = contributions.filter((c) => c.status === "open").length;
   const topThumb = top ? studyThumbMeta(top.field) : null;
+  const peptideHubs = peptideTopics();
+  const homeTopics = communityTopics();
 
   return (
     <div>
@@ -153,7 +157,7 @@ function HomePage() {
             </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {topics.slice(0, 6).map((t) => (
+            {homeTopics.slice(0, 6).map((t) => (
               <Link
                 key={t.id}
                 to="/topics/$id"
@@ -170,6 +174,50 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {peptideHubs.length > 0 && (
+        <section className="border-b border-border bg-bg">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
+              <h2 className="font-display text-2xl font-medium tracking-tight text-ink">
+                Peptide observational hubs
+              </h2>
+              <Link
+                to="/topics"
+                className="hidden items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline sm:inline-flex"
+              >
+                All topics <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+              </Link>
+            </div>
+            <p className="max-w-3xl text-sm leading-relaxed text-muted">
+              First three Phase 1 compounds in seed order — not an efficacy ranking. Each hub maps
+              named papers and a slot for consented accounts. Grey-market prevalence is why they are
+              listed; it is not an endorsement.
+            </p>
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
+              {peptideHubs.map((t) => {
+                const peptide = getPeptide(t.id);
+                return (
+                  <Link
+                    key={t.id}
+                    to="/topics/$id"
+                    params={{ id: t.id }}
+                    className="group rounded-[var(--radius-lg)] border border-border bg-surface px-4 py-3 transition hover:border-border-strong hover:shadow-sm"
+                  >
+                    <span className="block font-display text-[0.95rem] font-medium text-ink">
+                      {t.name}
+                    </span>
+                    {peptide ? (
+                      <CategoryBadge category={peptide.category} size="sm" className="mt-1.5" />
+                    ) : null}
+                    <span className="mt-2 block text-xs text-muted">No consented accounts yet</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">

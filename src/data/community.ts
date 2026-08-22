@@ -8,6 +8,11 @@ export type Topic = {
   openQuestions: number;
   notesLogged: number;
   color: "canary" | "ink" | "fresh";
+  /**
+   * Observational peptide hub (literature + consented accounts).
+   * Census fields stay at zero until consented text exists — do not invent counts.
+   */
+  kind?: "peptide";
 };
 
 export type ExperienceNote = {
@@ -127,6 +132,39 @@ export const topics: Topic[] = [
     openQuestions: 12,
     notesLogged: 220,
     color: "ink",
+  },
+  {
+    id: "bpc-157",
+    name: "BPC-157",
+    blurb:
+      "Literature and consented-accounts map for BPC-157. Grey-market prevalence is why this compound is tracked — not an endorsement. Not a clinic, shop, or advice page.",
+    members: 0,
+    openQuestions: 0,
+    notesLogged: 0,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "tb-500",
+    name: "TB-500",
+    blurb:
+      "Literature and consented-accounts map for TB-500 (a marketed name for a thymosin β4 fragment). Named papers are listed individually. Not a clinic, shop, or advice page.",
+    members: 0,
+    openQuestions: 0,
+    notesLogged: 0,
+    color: "ink",
+    kind: "peptide",
+  },
+  {
+    id: "ghk-cu",
+    name: "GHK-Cu",
+    blurb:
+      "Literature and consented-accounts map for the copper-binding tripeptide GHK-Cu. Named papers are cell-culture or rat wound-chamber studies. Not a clinic, shop, or advice page.",
+    members: 0,
+    openQuestions: 0,
+    notesLogged: 0,
+    color: "ink",
+    kind: "peptide",
   },
 ];
 
@@ -300,6 +338,19 @@ export const members: MemberProfile[] = [
 
 export function getTopic(id: string) {
   return topics.find((t) => t.id === id);
+}
+
+export function isPeptideTopic(topic: Topic | undefined): boolean {
+  return topic?.kind === "peptide";
+}
+
+export function communityTopics(): Topic[] {
+  return topics.filter((t) => t.kind !== "peptide");
+}
+
+/** Seed order — inventory sequence, not an efficacy ranking. */
+export function peptideTopics(): Topic[] {
+  return topics.filter((t) => t.kind === "peptide");
 }
 
 export function notesForTopic(topicId: string) {
