@@ -2,7 +2,8 @@ import { FlaskConical, Microscope, Users } from "lucide-react";
 import type { Peptide } from "@/data/peptides";
 import { PEPTIDE_CATEGORIES, PRECLINICAL_INDEX_MAX } from "@/data/peptides";
 import { scoreLabel } from "@/data/studies";
-import { AminoAcidStrip, CATEGORY_STYLE, CategoryBadge } from "@/components/peptide-meta";
+import { CATEGORY_STYLE, CategoryBadge } from "@/components/peptide-meta";
+import { AminoAcidLegend, AminoAcidMotif } from "@/components/amino-acid-motif";
 import { cn } from "@/lib/utils";
 
 /**
@@ -33,13 +34,10 @@ export function PeptideProfile({
       <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <div className="label-caps text-muted">Amino-acid sequence</div>
-          <div className="mt-2">
-            <AminoAcidStrip
-              sequence={peptide.sequence}
-              more={peptide.sequenceMore}
-              category={peptide.category}
-            />
+          <div className="mt-2.5">
+            <AminoAcidMotif sequence={peptide.sequence} more={peptide.sequenceMore} />
           </div>
+          <AminoAcidLegend sequence={peptide.sequence} className="mt-3" />
           {peptide.sequenceNote && (
             <p className="mt-2 text-xs leading-relaxed text-muted">{peptide.sequenceNote}</p>
           )}

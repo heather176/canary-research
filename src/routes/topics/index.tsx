@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { topics } from "@/data/community";
 import { getPeptide } from "@/data/peptides";
-import { AminoAcidStrip, CategoryBadge } from "@/components/peptide-meta";
+import { CategoryBadge } from "@/components/peptide-meta";
+import { AminoAcidMotif } from "@/components/amino-acid-motif";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/topics/")({
@@ -35,11 +36,10 @@ function TopicCard({ t }: { t: (typeof topics)[number] }) {
       <h2 className="font-display text-lg font-medium text-ink group-hover:underline">{t.name}</h2>
       {peptide && (
         <div className="mt-2.5">
-          <AminoAcidStrip
+          <AminoAcidMotif
             sequence={peptide.sequence}
             more={peptide.sequenceMore}
-            category={peptide.category}
-            max={8}
+            max={7}
             size="sm"
           />
         </div>
