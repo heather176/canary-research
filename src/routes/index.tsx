@@ -8,7 +8,9 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { news, studies } from "@/data/studies";
-import { topics, contributions } from "@/data/community";
+import { communityTopics, contributions, peptideTopics } from "@/data/community";
+import { getPeptide } from "@/data/peptides";
+import { CategoryBadge } from "@/components/peptide-meta";
 import { StudyCard } from "@/components/study-card";
 import { ScoreBadge } from "@/components/score-badge";
 import { NewsCard } from "@/components/news-card";
@@ -23,31 +25,28 @@ function HomePage() {
   const top = featured[0];
   const openCalls = contributions.filter((c) => c.status === "open").length;
   const topThumb = top ? studyThumbMeta(top.field) : null;
+  const peptideHubs = peptideTopics();
+  const homeTopics = communityTopics();
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-border bg-[linear-gradient(180deg,var(--color-bg-warm)_0%,var(--color-bg)_70%)]">
-        <div className="pointer-events-none absolute -right-16 top-8 h-64 w-64 rounded-full bg-canary/20 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-border bg-surface">
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
           <div className="space-y-5">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/90 px-3 py-1.5 text-xs font-medium tracking-wide text-ink shadow-sm">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-medium tracking-wide text-ink">
               <img
                 src="/brand/logo-mark-clean.png"
                 alt=""
                 className="h-5 w-5 rounded-md object-cover"
               />
-              <span className="uppercase tracking-[0.05em]">Knowledge marketplace</span>
-              <span className="text-border-strong">·</span>
-              <span className="text-muted">Citizen science</span>
+              <span className="uppercase tracking-[0.05em]">Health product reviews</span>
             </div>
-            <h1 className="max-w-xl text-balance font-display text-[2rem] font-medium tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
-              Research you can score — and critique with reasons.
+            <h1 className="max-w-xl text-balance font-display text-[2rem] font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+              Consumer reviews for peptides and supplements — with cited research.
             </h1>
             <p className="max-w-xl text-[0.98rem] leading-relaxed text-muted sm:text-[1.05rem]">
-              Canary Research is a careful library and community for observational science:
-              tomato-meter scores, <span className="font-medium text-ink">detractor rationales</span>{" "}
-              (model, controls, sample…), lived notes, and open contribution calls. Inspired by peer
-              health networks — without clinical claims.
+              Like product reviews, but for health compounds: what members report, what papers
+              actually studied, and clear limits. Observational only — not medical advice.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -138,7 +137,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-bg-warm/50">
+      <section className="border-y border-border bg-bg">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
@@ -153,7 +152,7 @@ function HomePage() {
             </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {topics.slice(0, 6).map((t) => (
+            {homeTopics.slice(0, 6).map((t) => (
               <Link
                 key={t.id}
                 to="/topics/$id"
@@ -170,6 +169,38 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {peptideHubs.length > 0 && (
+        <section className="border-b border-border bg-bg">
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <h2 className="font-display text-2xl font-medium tracking-tight text-ink">
+              Featured product
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted">
+              Our first peptide profile — cited studies plus a slot for member reviews.
+            </p>
+            <div className="mt-6">
+              {peptideHubs.map((t) => {
+                const peptide = getPeptide(t.id);
+                return (
+                  <Link
+                    key={t.id}
+                    to="/topics/$id"
+                    params={{ id: t.id }}
+                    className="group inline-flex max-w-md flex-col rounded-[var(--radius-lg)] border border-border bg-surface px-5 py-4 transition hover:border-border-strong hover:shadow-sm"
+                  >
+                    <span className="font-display text-lg font-medium text-ink">{t.name}</span>
+                    {peptide ? (
+                      <CategoryBadge category={peptide.category} size="sm" className="mt-2" />
+                    ) : null}
+                    <span className="mt-2 text-sm text-muted line-clamp-2">{t.blurb}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="mb-6 flex items-end justify-between gap-4">

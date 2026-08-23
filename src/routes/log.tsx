@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { experienceNotes, topics } from "@/data/community";
+import { communityTopics, experienceNotes, topics } from "@/data/community";
 import { toast, Toaster } from "sonner";
 import { earnPoints, loadPointsState } from "@/lib/grael-points-store";
 import type { PointsState } from "@/data/grael-points";
@@ -21,7 +21,8 @@ type LocalNote = {
 const STORAGE_KEY = "canary-experience-log-v1";
 
 function LogPage() {
-  const [topicId, setTopicId] = useState(topics[0]?.id ?? "");
+  const loggableTopics = communityTopics();
+  const [topicId, setTopicId] = useState(loggableTopics[0]?.id ?? "");
   const [observation, setObservation] = useState("");
   const [context, setContext] = useState("");
   const [intensity, setIntensity] = useState(5);
@@ -129,7 +130,7 @@ function LogPage() {
             onChange={(e) => setTopicId(e.target.value)}
             className="mt-2 h-11 w-full rounded-[var(--radius)] border border-border bg-bg px-3"
           >
-            {topics.map((t) => (
+            {loggableTopics.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
               </option>

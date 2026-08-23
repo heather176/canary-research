@@ -1,34 +1,34 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @theme {
-  /* Brand: Canary Projects */
+  /* Brand: yellow reserved for logo + accents only */
   --color-canary: #f1cf73;
   --color-canary-soft: #f7e4ad;
   --color-canary-deep: #e0b84a;
-  --color-ink: #504458;
-  --color-ink-soft: #6b6074;
-  --color-ink-faint: #8a8193;
+  --color-ink: #1f2430;
+  --color-ink-soft: #4a5160;
+  --color-ink-faint: #6b7280;
 
-  --color-bg: #fbf8f1;
-  --color-bg-warm: #f6f1e4;
+  --color-bg: #f4f5f7;
+  --color-bg-warm: #eaecf0;
   --color-surface: #ffffff;
-  --color-surface-muted: #f3eee3;
-  --color-fg: #2c2633;
-  --color-muted: #6b6074;
-  --color-border: #e6dfd0;
-  --color-border-strong: #d4c9b2;
+  --color-surface-muted: #eaecf0;
+  --color-fg: #1f2430;
+  --color-muted: #5c6370;
+  --color-border: #e3e5ea;
+  --color-border-strong: #ccd0d8;
 
   --color-fresh: #2f7d4a;
-  --color-fresh-soft: #e8f3ec;
-  --color-caution: #b56a1a;
-  --color-caution-soft: #f8efe3;
-  --color-dim: #7a7285;
-  --color-dim-soft: #f0ece8;
+  --color-fresh-soft: #e8f0eb;
+  --color-caution: #8a5a24;
+  --color-caution-soft: #f0ebe4;
+  --color-dim: #6b7280;
+  --color-dim-soft: #ebecef;
 
-  /* Research library: Source Serif 4 titles, IBM Plex Sans UI/body */
-  --font-display: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  /* Research editorial titles + clinical UI body */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius-sm: 0.5rem;
@@ -68,9 +68,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 500;
     font-optical-sizing: auto;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
     line-height: 1.22;
     text-wrap: balance;
@@ -94,7 +94,6 @@
     text-decoration: none;
   }
 
-  /* UI chrome stays Plex Sans — not the research serif */
   nav,
   button,
   input,
