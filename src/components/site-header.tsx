@@ -44,7 +44,7 @@ export function SiteHeader() {
               Canary Research
             </div>
             <div className="hidden truncate text-[0.7rem] font-normal tracking-wide text-muted sm:block">
-              Citizen science knowledge marketplace
+              Independent reviews for health products
             </div>
           </div>
         </Link>

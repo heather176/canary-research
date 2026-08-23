@@ -21,10 +21,10 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Observational research library with scores, community reviews, and careful news — from Canary Projects.",
+          "Independent consumer reviews for health products like peptides — grounded in cited research, not medical advice.",
       },
       { name: "apple-mobile-web-app-title", content: APP_NAME },
-      { name: "theme-color", content: "#F1CF73" },
+      { name: "theme-color", content: "#f4f5f7" },
       ...(ogImage
         ? [
             { property: "og:image", content: ogImage },

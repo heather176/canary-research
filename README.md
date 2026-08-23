@@ -29,5 +29,5 @@ React 19 · TanStack Start · Vite · Tailwind v4
 
 ## Brand
 
-Yellow canary mark (`#F1CF73`) + ink (`#504458`).  
-Titles: Source Serif 4. UI: IBM Plex Sans.
+Yellow canary mark (`#F1CF73`) + ink (`#1f2430`).  
+Titles: Newsreader. UI: IBM Plex Sans.

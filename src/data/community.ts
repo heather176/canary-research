@@ -137,29 +137,7 @@ export const topics: Topic[] = [
     id: "bpc-157",
     name: "BPC-157",
     blurb:
-      "Literature and consented-accounts map for BPC-157. Grey-market prevalence is why this compound is tracked — not an endorsement. Not a clinic, shop, or advice page.",
-    members: 0,
-    openQuestions: 0,
-    notesLogged: 0,
-    color: "ink",
-    kind: "peptide",
-  },
-  {
-    id: "tb-500",
-    name: "TB-500",
-    blurb:
-      "Literature and consented-accounts map for TB-500 (a marketed name for a thymosin β4 fragment). Named papers are listed individually. Not a clinic, shop, or advice page.",
-    members: 0,
-    openQuestions: 0,
-    notesLogged: 0,
-    color: "ink",
-    kind: "peptide",
-  },
-  {
-    id: "ghk-cu",
-    name: "GHK-Cu",
-    blurb:
-      "Literature and consented-accounts map for the copper-binding tripeptide GHK-Cu. Named papers are cell-culture or rat wound-chamber studies. Not a clinic, shop, or advice page.",
+      "Independent product profile: cited studies plus a place for consented member reviews. Not medical advice, not a shop.",
     members: 0,
     openQuestions: 0,
     notesLogged: 0,

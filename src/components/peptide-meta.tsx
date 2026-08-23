@@ -1,25 +1,18 @@
 import type { LucideIcon } from "lucide-react";
-import { Atom, Sprout } from "lucide-react";
+import { Sprout } from "lucide-react";
 import type { PeptideCategoryId } from "@/data/peptides";
 import { PEPTIDE_CATEGORIES } from "@/data/peptides";
 import { cn } from "@/lib/utils";
 
-/** Category chips use main’s existing accent tokens only. */
 const CATEGORY_STYLE: Record<
   PeptideCategoryId,
   { icon: LucideIcon; chip: string; softBg: string; text: string }
 > = {
   regenerative: {
     icon: Sprout,
-    chip: "bg-fresh-soft text-fresh",
-    softBg: "bg-fresh-soft",
-    text: "text-fresh",
-  },
-  copper: {
-    icon: Atom,
-    chip: "bg-caution-soft text-caution",
-    softBg: "bg-caution-soft",
-    text: "text-caution",
+    chip: "border border-border bg-surface text-ink-soft",
+    softBg: "bg-surface-muted",
+    text: "text-ink-soft",
   },
 };
 
