@@ -121,3 +121,4 @@ file_entry_*.json
 TF_*
 args_for_mcp.json
 go_args.mjs
+.vercel
