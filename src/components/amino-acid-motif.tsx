@@ -7,35 +7,35 @@ function ResidueShapeGlyph({ cls, size }: { cls: ResidueClass; size: number }) {
   const common = {
     fill: cls.fill,
     stroke: cls.stroke,
-    strokeWidth: 1.6,
+    strokeWidth: 1.8,
     strokeLinejoin: "round" as const,
   };
   let shape;
   switch (cls.shape) {
     case "hexagon":
-      shape = <polygon points="12,3.5 19.5,7.75 19.5,16.25 12,20.5 4.5,16.25 4.5,7.75" {...common} />;
+      shape = <polygon points="12,2.6 20.4,7.3 20.4,16.7 12,21.4 3.6,16.7 3.6,7.3" {...common} />;
       break;
     case "square":
-      shape = <rect x="4.5" y="4.5" width="15" height="15" rx="3.5" {...common} />;
+      shape = <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.6" {...common} />;
       break;
     case "triangle-down":
-      shape = <polygon points="4,6.5 20,6.5 12,19.5" {...common} />;
+      shape = <polygon points="2.8,5 21.2,5 12,21" {...common} />;
       break;
     case "triangle-up":
-      shape = <polygon points="12,4.5 20,18.5 4,18.5" {...common} />;
+      shape = <polygon points="12,3 21.2,19 2.8,19" {...common} />;
       break;
     case "pentagon":
-      shape = <polygon points="12,3.5 20,9.5 17,19.5 7,19.5 4,9.5" {...common} />;
+      shape = <polygon points="12,2.4 21,9 17.4,20.4 6.6,20.4 3,9" {...common} />;
       break;
     case "diamond":
-      shape = <polygon points="12,3.5 20.5,12 12,20.5 3.5,12" {...common} />;
+      shape = <polygon points="12,2.6 21.4,12 12,21.4 2.6,12" {...common} />;
       break;
     case "dot":
-      shape = <circle cx="12" cy="12" r="5.5" {...common} />;
+      shape = <circle cx="12" cy="12" r="6.5" {...common} />;
       break;
     case "circle":
     default:
-      shape = <circle cx="12" cy="12" r="8.5" {...common} />;
+      shape = <circle cx="12" cy="12" r="9.4" {...common} />;
   }
   return (
     <svg
@@ -43,12 +43,12 @@ function ResidueShapeGlyph({ cls, size }: { cls: ResidueClass; size: number }) {
       height={size}
       viewBox="0 0 24 24"
       className="shrink-0"
-      style={{ filter: "drop-shadow(0 1px 1px rgba(34,36,43,0.14))" }}
+      style={{ filter: "drop-shadow(0 1px 1px rgba(34,36,43,0.16))" }}
       aria-hidden
     >
       {shape}
-      {/* specular highlight → subtle 3D bead */}
-      <ellipse cx="9.2" cy="8.6" rx="2.3" ry="1.4" fill="#ffffff" opacity="0.5" />
+      {/* small specular highlight → subtle 3D bead (kept faint for shape clarity) */}
+      <ellipse cx="9" cy="8" rx="1.7" ry="1.1" fill="#ffffff" opacity="0.35" />
     </svg>
   );
 }
@@ -83,9 +83,9 @@ export function AminoAcidMotif({
 }) {
   const shown = typeof max === "number" ? sequence.slice(0, max) : sequence;
   const hidden = (typeof max === "number" ? sequence.length - shown.length : 0) + more;
-  const glyph = size === "sm" ? 14 : 20;
-  const letter = size === "sm" ? "text-[0.58rem]" : "text-[0.72rem]";
-  const bondW = size === "sm" ? 5 : 7;
+  const glyph = size === "sm" ? 17 : 23;
+  const letter = size === "sm" ? "text-[0.6rem]" : "text-[0.76rem]";
+  const bondW = size === "sm" ? 6 : 8;
 
   return (
     <div
@@ -115,8 +115,8 @@ export function AminoAcidMotif({
           <Bond w={bondW} />
           <span
             className={cn(
-              "inline-flex items-center justify-center rounded-full border border-dashed border-border px-1.5 font-mono font-medium leading-none text-muted",
-              size === "sm" ? "h-4 text-[0.58rem]" : "h-5 text-[0.7rem]",
+              "inline-flex items-center justify-center rounded-full border border-dashed border-border-strong px-1.5 font-mono font-medium leading-none text-muted",
+              size === "sm" ? "h-[1.05rem] text-[0.6rem]" : "h-6 text-[0.72rem]",
             )}
           >
             +{hidden}
@@ -140,8 +140,8 @@ export function AminoAcidLegend({
   return (
     <div className={cn("flex flex-wrap gap-x-3 gap-y-1.5", className)}>
       {classes.map((cls) => (
-        <span key={cls.id} className="inline-flex items-center gap-1 text-[0.65rem] text-muted">
-          <ResidueShapeGlyph cls={cls} size={13} />
+        <span key={cls.id} className="inline-flex items-center gap-1 text-[0.68rem] text-muted">
+          <ResidueShapeGlyph cls={cls} size={16} />
           {cls.label}
         </span>
       ))}
