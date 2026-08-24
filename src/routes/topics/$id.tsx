@@ -1,7 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getTopic, notesForTopic, threadsForTopic } from "@/data/community";
 import { studies } from "@/data/studies";
+import { getPeptide, getPeptideSource } from "@/data/peptides";
 import { StudyCard } from "@/components/study-card";
+import { PeptideProfile } from "@/components/peptide-profile";
+import { PeptideSources } from "@/components/peptide-sources";
 
 export const Route = createFileRoute("/topics/$id")({
   component: TopicDetailPage,
@@ -15,6 +18,13 @@ function TopicDetailPage() {
   const notes = notesForTopic(id);
   const topicThreads = threadsForTopic(id);
   const related = studies.filter((s) => s.topicIds.includes(id));
+
+  const peptide = getPeptide(id);
+  const peptideSource = getPeptideSource(id);
+  const researchScore =
+    related.length > 0
+      ? Math.round(related.reduce((sum, s) => sum + s.score, 0) / related.length)
+      : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -32,6 +42,17 @@ function TopicDetailPage() {
           <span>{topic.notesLogged} notes logged</span>
         </div>
       </div>
+
+      {peptide && (
+        <div className="mt-8 space-y-4">
+          <PeptideProfile
+            peptide={peptide}
+            researchScore={researchScore}
+            studyCount={related.length}
+          />
+          {peptideSource && <PeptideSources peptide={peptide} source={peptideSource} />}
+        </div>
+      )}
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <section>
